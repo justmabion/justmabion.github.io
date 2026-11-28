@@ -130,8 +130,8 @@ function applyFxPaused(paused: boolean, shouldAnnounce = false): void {
     announce(
       state.lang === 'id'
         ? paused
-          ? 'Animasi latar dijeda.'
-          : 'Animasi latar dilanjutkan.'
+          ? 'Animasi latar dimatikan.'
+          : 'Animasi latar diaktifkan.'
         : paused
           ? 'Ambient animations paused.'
           : 'Ambient animations resumed.'
