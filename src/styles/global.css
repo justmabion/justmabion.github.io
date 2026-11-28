@@ -159,6 +159,10 @@ svg {
   display: block;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 img {
   height: auto;
 }
