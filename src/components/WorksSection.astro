@@ -1,9 +1,6 @@
 ---
 import { PROJECTS, UI_COPY, type ProjectCategory } from '../data/portfolio';
 
-const flagshipProjects = PROJECTS.filter((p) => p.layoutVariant === 'flagship');
-const exhibitionProjects = PROJECTS.filter((p) => p.layoutVariant === 'exhibition');
-
 const categoryCounts: Record<'all' | ProjectCategory, number> = {
   all: PROJECTS.length,
   'software-ai': PROJECTS.filter((p) => p.category === 'software-ai').length,
@@ -22,20 +19,31 @@ const filterButtons: Array<{
   { key: 'hardware-iot', i18nKey: 'filterHardwareIot' },
   { key: 'media-design', i18nKey: 'filterMediaDesign' },
 ];
+
+const particles = [
+  { x: '6%', y: '12%', delay: '-0.7s', duration: '7.2s', size: '3px', opacity: '0.32' },
+  { x: '92%', y: '28%', delay: '-2.9s', duration: '6.8s', size: '4px', opacity: '0.35' },
+  { x: '84%', y: '72%', delay: '-4.2s', duration: '7.9s', size: '3px', opacity: '0.30' },
+  { x: '11%', y: '84%', delay: '-1.8s', duration: '6.4s', size: '4px', opacity: '0.34' },
+];
 ---
 
-<section id="works" class="works-section" aria-labelledby="works-heading">
-  <div class="container">
-    <div class="section-header-split" data-reveal="section">
-      <h2 id="works-heading" class="section-title" data-i18n="worksHeading">
-        {UI_COPY.en.worksHeading}
-      </h2>
-      <p class="section-intro" data-i18n="worksIntro">
-        {UI_COPY.en.worksIntro}
-      </p>
-    </div>
+<section id="work" class="section work-section" aria-labelledby="work-heading">
+  <div class="section-particles" aria-hidden="true">
+    {particles.map((p) => (
+      <span
+        class="sparkle"
+        style={`left:${p.x};top:${p.y};animation-delay:${p.delay};animation-duration:${p.duration};width:${p.size};height:${p.size};opacity:${p.opacity};`}
+      ></span>
+    ))}
+  </div>
 
-    <div class="works-toolbar" role="region" aria-label="Project filters">
+  <div class="section-inner">
+    <h2 id="work-heading" class="section-head" data-reveal="section" data-i18n="workHead">
+      {UI_COPY.en.workHead}
+    </h2>
+
+    <div class="work-toolbar" role="region" aria-label="Project filters">
       <div class="filter-group" role="group" aria-label="Category filter">
         {filterButtons.map((btn) => (
           <button
@@ -66,14 +74,12 @@ const filterButtons: Array<{
       </div>
     </div>
 
-    <div class="works-status-row">
-      <p class="mono-meta" id="works-count-label">
-        {`${UI_COPY.en.showingPrefix} ${PROJECTS.length} ${UI_COPY.en.showingOf} ${PROJECTS.length} ${UI_COPY.en.showingUnit}`}
-      </p>
-    </div>
+    <p class="work-count" id="works-count-label">
+      {`${UI_COPY.en.showingPrefix} ${PROJECTS.length} ${UI_COPY.en.showingOf} ${PROJECTS.length} ${UI_COPY.en.showingUnit}`}
+    </p>
 
-    <div class="flagship-list" id="flagship-list">
-      {flagshipProjects.map((project) => {
+    <div class="project-list" id="project-list">
+      {PROJECTS.map((project) => {
         const searchIndex = [
           project.title.en,
           project.title.id,
@@ -91,167 +97,19 @@ const filterButtons: Array<{
 
         return (
           <article
-            class="flagship-spread"
+            class="project-card"
             data-project-card
             data-category={project.category}
             data-search={searchIndex}
             data-reveal="card"
           >
-            <div class="project-rail">
-              <div class="project-top-meta">
-                <span class="project-index">{project.index} / 06</span>
-                <span
-                  class="project-category-tag"
-                  data-en={project.categoryLabel.en}
-                  data-id={project.categoryLabel.id}
-                >
-                  {project.categoryLabel.en}
-                </span>
-              </div>
-
-              <h3
-                class="project-title"
-                data-en={project.title.en}
-                data-id={project.title.id}
-              >
-                {project.title.en}
-              </h3>
-
-              <dl class="project-specs">
-                <dt data-i18n="yearLabel">{UI_COPY.en.yearLabel}</dt>
-                <dd>{project.year}</dd>
-                <dt data-i18n="roleLabel">{UI_COPY.en.roleLabel}</dt>
-                <dd data-en={project.role.en} data-id={project.role.id}>
-                  {project.role.en}
-                </dd>
-              </dl>
-
-              <p
-                class="project-summary"
-                data-en={project.summary.en}
-                data-id={project.summary.id}
-              >
-                {project.summary.en}
-              </p>
-
-              {project.evidence && (
-                <p
-                  class="project-evidence"
-                  data-en={project.evidence.en}
-                  data-id={project.evidence.id}
-                >
-                  {project.evidence.en}
-                </p>
-              )}
-
-              <ul class="tool-list" aria-label="Tools and technologies">
-                {project.tools.map((tool) => (
-                  <li class="tool-item">{tool}</li>
-                ))}
-              </ul>
-
-              <div class="project-actions">
-                <button
-                  type="button"
-                  class="btn-primary"
-                  data-open-project={project.id}
-                  data-i18n="readCaseStudy"
-                >
-                  {UI_COPY.en.readCaseStudy}
-                </button>
-
-                {project.links.map((link) => (
-                  <a
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn-secondary"
-                    data-en={link.label.en}
-                    data-id={link.label.id}
-                  >
-                    {link.label.en}
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            <figure class="project-plate-wrap">
-              <button
-                type="button"
-                class="plate-button"
-                data-open-project={project.id}
-                aria-label={`Open case study for ${project.title.en}`}
-                data-aria-en={`Open case study for ${project.title.en}`}
-                data-aria-id={`Buka studi kasus untuk ${project.title.id}`}
-              >
-                <img
-                  src={project.cover.src}
-                  width={project.cover.width}
-                  height={project.cover.height}
-                  loading="lazy"
-                  decoding="async"
-                  alt={project.cover.alt.en}
-                  data-alt-en={project.cover.alt.en}
-                  data-alt-id={project.cover.alt.id}
-                />
-              </button>
-              <figcaption
-                class="plate-caption"
-                data-en={project.cover.caption.en}
-                data-id={project.cover.caption.id}
-              >
-                {project.cover.caption.en}
-              </figcaption>
-            </figure>
-          </article>
-        );
-      })}
-    </div>
-
-    <div class="exhibition-grid" id="exhibition-grid">
-      {exhibitionProjects.map((project) => {
-        const searchIndex = [
-          project.title.en,
-          project.title.id,
-          project.role.en,
-          project.role.id,
-          project.categoryLabel.en,
-          project.categoryLabel.id,
-          project.summary.en,
-          project.summary.id,
-          project.tools.join(' '),
-          project.year,
-        ]
-          .join(' ')
-          .toLowerCase();
-
-        return (
-          <article
-            class="exhibition-item"
-            data-project-card
-            data-category={project.category}
-            data-search={searchIndex}
-            data-reveal="card"
-          >
-            <div class="project-top-meta">
-              <span class="project-index">{project.index} / 06</span>
-              <span class="mono-meta">{project.year}</span>
-              <span
-                class="project-category-tag"
-                data-en={project.categoryLabel.en}
-                data-id={project.categoryLabel.id}
-              >
-                {project.categoryLabel.en}
-              </span>
-            </div>
-
             <button
               type="button"
-              class="plate-button"
+              class="project-img-btn"
               data-open-project={project.id}
-              aria-label={`Open case study for ${project.title.en}`}
-              data-aria-en={`Open case study for ${project.title.en}`}
-              data-aria-id={`Buka studi kasus untuk ${project.title.id}`}
+              aria-label={`Inspect ${project.title.en}`}
+              data-aria-en={`Inspect ${project.title.en}`}
+              data-aria-id={`Buka studi kasus ${project.title.id}`}
             >
               <img
                 src={project.cover.src}
@@ -265,59 +123,70 @@ const filterButtons: Array<{
               />
             </button>
 
-            <h3
-              class="exhibition-title"
-              data-en={project.title.en}
-              data-id={project.title.id}
-            >
-              {project.title.en}
-            </h3>
+            <div class="project-info">
+              <div class="project-meta-row">
+                <span class="project-meta-index">{project.index} / 06</span>
+                <span>{project.year}</span>
+                <span data-en={project.role.en} data-id={project.role.id}>
+                  {project.role.en}
+                </span>
+              </div>
 
-            <p
-              class="mono-meta"
-              data-en={project.role.en}
-              data-id={project.role.id}
-            >
-              {project.role.en}
-            </p>
+              <h3
+                class="project-name"
+                data-en={project.title.en}
+                data-id={project.title.id}
+              >
+                {project.title.en}
+              </h3>
 
-            <p
-              class="project-summary"
-              data-en={project.summary.en}
-              data-id={project.summary.id}
-            >
-              {project.summary.en}
-            </p>
-
-            {project.evidence && (
               <p
-                class="project-evidence"
-                data-en={project.evidence.en}
-                data-id={project.evidence.id}
+                class="project-desc"
+                data-en={project.summary.en}
+                data-id={project.summary.id}
               >
-                {project.evidence.en}
+                {project.summary.en}
               </p>
-            )}
 
-            <div class="exhibition-footer">
-              <button
-                type="button"
-                class="btn-secondary"
-                data-open-project={project.id}
-                data-i18n="readCaseStudy"
-              >
-                {UI_COPY.en.readCaseStudy}
-              </button>
+              <ul class="project-tech" aria-label="Tools and technologies">
+                {project.tools.map((t) => (
+                  <li>{t}</li>
+                ))}
+              </ul>
+
+              <div class="project-card-actions">
+                <button
+                  type="button"
+                  class="btn-accent"
+                  data-open-project={project.id}
+                  data-i18n="readCaseStudy"
+                >
+                  {UI_COPY.en.readCaseStudy}
+                </button>
+
+                {project.links.map((link) => (
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-outline"
+                    data-en={link.label.en}
+                    data-id={link.label.id}
+                  >
+                    {link.label.en}
+                  </a>
+                ))}
+              </div>
             </div>
           </article>
         );
       })}
     </div>
 
-    <div class="works-empty" id="works-empty" hidden>
+    <div class="work-empty" id="works-empty" hidden>
       <h3 data-i18n="emptyTitle">{UI_COPY.en.emptyTitle}</h3>
       <p data-i18n="emptyBody">{UI_COPY.en.emptyBody}</p>
-      <button type="button" class="btn-primary" id="reset-filters-btn" data-i18n="emptyReset">
+      <button type="button" class="btn-accent" id="reset-filters-btn" data-i18n="emptyReset">
         {UI_COPY.en.emptyReset}
       </button>
     </div>

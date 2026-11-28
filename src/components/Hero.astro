@@ -1,76 +1,65 @@
 ---
-import { PROJECTS, UI_COPY } from '../data/portfolio';
+import { PROFILE, UI_COPY } from '../data/portfolio';
 
-const featured = PROJECTS.find((p) => p.id === 'game-forest-unity6') ?? PROJECTS[0];
+const particles = [
+  { x: '12%', y: '18%', delay: '-1.2s', duration: '6.4s', size: '3px', opacity: '0.45' },
+  { x: '26%', y: '74%', delay: '-3.5s', duration: '7.2s', size: '4px', opacity: '0.38' },
+  { x: '44%', y: '14%', delay: '-2.1s', duration: '5.8s', size: '3px', opacity: '0.42' },
+  { x: '68%', y: '22%', delay: '-4.4s', duration: '8.1s', size: '4px', opacity: '0.35' },
+  { x: '84%', y: '66%', delay: '-0.8s', duration: '6.9s', size: '3px', opacity: '0.48' },
+  { x: '77%', y: '34%', delay: '-5.0s', duration: '7.6s', size: '5px', opacity: '0.32' },
+  { x: '18%', y: '48%', delay: '-2.9s', duration: '6.2s', size: '3px', opacity: '0.40' },
+  { x: '90%', y: '20%', delay: '-1.7s', duration: '8.4s', size: '4px', opacity: '0.36' },
+];
 ---
 
-<section class="hero-section" aria-labelledby="hero-heading">
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <p class="hero-identity" data-reveal="hero" data-i18n="heroRoleLine">
-        {UI_COPY.en.heroRoleLine}
-      </p>
+<section id="hero" class="section hero-section" aria-labelledby="hero-name">
+  <div class="section-particles" aria-hidden="true">
+    {particles.map((p) => (
+      <span
+        class="sparkle"
+        style={`left:${p.x};top:${p.y};animation-delay:${p.delay};animation-duration:${p.duration};width:${p.size};height:${p.size};opacity:${p.opacity};`}
+      ></span>
+    ))}
+  </div>
 
-      <h1 id="hero-heading" class="hero-headline" data-reveal="hero" data-i18n="heroHeadline">
-        {UI_COPY.en.heroHeadline}
-      </h1>
-
-      <p class="hero-lead" data-reveal="hero" data-i18n="heroLead">
-        {UI_COPY.en.heroLead}
-      </p>
-
-      <div class="hero-actions" data-reveal="hero">
-        <a href="#works" class="btn-primary" data-i18n="heroPrimaryCta">
-          {UI_COPY.en.heroPrimaryCta}
-        </a>
-        <a href="#contact" class="btn-secondary" data-i18n="heroSecondaryCta">
-          {UI_COPY.en.heroSecondaryCta}
-        </a>
-      </div>
-
-      <dl class="hero-facts" data-reveal="hero">
-        <div class="hero-fact">
-          <dt data-i18n="heroMetaIndexLabel">{UI_COPY.en.heroMetaIndexLabel}</dt>
-          <dd data-i18n="heroMetaIndexValue">{UI_COPY.en.heroMetaIndexValue}</dd>
-        </div>
-        <div class="hero-fact">
-          <dt data-i18n="heroMetaBaseLabel">{UI_COPY.en.heroMetaBaseLabel}</dt>
-          <dd data-i18n="heroMetaBaseValue">{UI_COPY.en.heroMetaBaseValue}</dd>
-        </div>
-      </dl>
+  <div class="hero-inner">
+    <div class="hero-portrait-wrap" data-reveal="hero">
+      <img
+        src={PROFILE.portraitSrc}
+        width="180"
+        height="180"
+        fetchpriority="high"
+        decoding="sync"
+        class="hero-portrait"
+        alt="Portrait of Muhammad Nabil Fikri"
+        data-alt-en="Portrait of Muhammad Nabil Fikri"
+        data-alt-id="Foto profil Muhammad Nabil Fikri"
+      />
+      <div class="hero-portrait-ring" aria-hidden="true"></div>
     </div>
 
-    <figure class="hero-specimen" data-reveal="hero-media">
-      <div class="specimen-frame">
-        <img
-          src={featured.cover.src}
-          width={featured.cover.width}
-          height={featured.cover.height}
-          fetchpriority="high"
-          decoding="sync"
-          alt={featured.cover.alt.en}
-          data-alt-en={featured.cover.alt.en}
-          data-alt-id={featured.cover.alt.id}
-          data-hero-parallax
-        />
-      </div>
-      <figcaption class="specimen-caption-bar">
-        <span
-          class="specimen-caption-text"
-          data-en={`Plate ${featured.index}: ${featured.cover.caption.en}`}
-          data-id={`Visual ${featured.index}: ${featured.cover.caption.id}`}
-        >
-          {`Plate ${featured.index}: ${featured.cover.caption.en}`}
-        </span>
-        <button
-          type="button"
-          class="specimen-trigger"
-          data-open-project={featured.id}
-          data-i18n="heroSpecimenAction"
-        >
-          {UI_COPY.en.heroSpecimenAction}
-        </button>
-      </figcaption>
-    </figure>
+    <p class="hero-tag" data-reveal="hero" data-i18n="heroTag">
+      {UI_COPY.en.heroTag}
+    </p>
+
+    <h1 id="hero-name" class="hero-name" data-reveal="hero">
+      {PROFILE.name}
+    </h1>
+
+    <p class="hero-line" data-reveal="hero" data-i18n="heroLine">
+      {UI_COPY.en.heroLine}
+    </p>
+
+    <p class="hero-sub" data-reveal="hero" data-i18n="heroSub">
+      {UI_COPY.en.heroSub}
+    </p>
+
+    <a href="#about" class="hero-scroll-hint" data-reveal="hero">
+      <span class="scroll-arrow" aria-hidden="true">&#8595;</span>
+      <span data-i18n="heroScroll">{UI_COPY.en.heroScroll}</span>
+    </a>
   </div>
+
+  <div class="hero-bg-orb" aria-hidden="true"></div>
 </section>

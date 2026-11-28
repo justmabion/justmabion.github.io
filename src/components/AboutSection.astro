@@ -1,0 +1,55 @@
+---
+import { ABOUT_STATS, UI_COPY } from '../data/portfolio';
+
+const particles = [
+  { x: '8%', y: '24%', delay: '-1.5s', duration: '7.1s', size: '3px', opacity: '0.35' },
+  { x: '88%', y: '18%', delay: '-3.2s', duration: '6.5s', size: '4px', opacity: '0.32' },
+  { x: '76%', y: '78%', delay: '-2.4s', duration: '8.0s', size: '3px', opacity: '0.36' },
+  { x: '22%', y: '82%', delay: '-4.1s', duration: '6.8s', size: '4px', opacity: '0.30' },
+  { x: '54%', y: '12%', delay: '-0.9s', duration: '7.5s', size: '3px', opacity: '0.34' },
+];
+---
+
+<section id="about" class="section about-section" aria-labelledby="about-heading">
+  <div class="section-particles" aria-hidden="true">
+    {particles.map((p) => (
+      <span
+        class="sparkle"
+        style={`left:${p.x};top:${p.y};animation-delay:${p.delay};animation-duration:${p.duration};width:${p.size};height:${p.size};opacity:${p.opacity};`}
+      ></span>
+    ))}
+  </div>
+
+  <div class="section-inner" data-reveal="section">
+    <h2 id="about-heading" class="section-head" data-i18n="aboutHead">
+      {UI_COPY.en.aboutHead}
+    </h2>
+
+    <p class="section-lead" data-i18n="aboutLead">
+      {UI_COPY.en.aboutLead}
+    </p>
+
+    <p class="section-text" data-i18n="aboutP1">
+      {UI_COPY.en.aboutP1}
+    </p>
+
+    <p class="section-text" data-i18n="aboutP2">
+      {UI_COPY.en.aboutP2}
+    </p>
+
+    <div class="about-stats">
+      {ABOUT_STATS.map((stat) => (
+        <div class="stat">
+          <span class="stat-num">{stat.num}</span>
+          <span
+            class="stat-label"
+            data-en={stat.label.en}
+            data-id={stat.label.id}
+          >
+            {stat.label.en}
+          </span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

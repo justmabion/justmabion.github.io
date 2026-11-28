@@ -6,14 +6,14 @@ import { UI_COPY } from '../data/portfolio';
   <div class="dialog-shell">
     <div class="dialog-topbar">
       <div class="dialog-meta-line">
-        <span class="project-index" id="dialog-index">01 / 06</span>
-        <span class="mono-meta" id="dialog-year">2026</span>
-        <span class="project-category-tag" id="dialog-category">Software & Web</span>
+        <span class="project-meta-index" id="dialog-index">01 / 06</span>
+        <span id="dialog-year">2026</span>
+        <span id="dialog-category">Software & Web</span>
       </div>
 
       <button
         type="button"
-        class="control-btn"
+        class="chip-btn"
         id="dialog-close-btn"
         aria-label={UI_COPY.en.modalClose}
       >
@@ -41,8 +41,8 @@ import { UI_COPY } from '../data/portfolio';
           <img
             id="dialog-image"
             src="/images/projects/burjo-overview.webp"
-            width="685"
-            height="438"
+            width="1331"
+            height="853"
             alt=""
             decoding="async"
           />
@@ -54,7 +54,7 @@ import { UI_COPY } from '../data/portfolio';
           <div class="dialog-plate-controls" id="dialog-plate-controls">
             <button
               type="button"
-              class="control-btn"
+              class="chip-btn"
               id="dialog-prev-plate"
               aria-label={UI_COPY.en.modalPrevPlate}
             >
@@ -62,7 +62,7 @@ import { UI_COPY } from '../data/portfolio';
             </button>
             <button
               type="button"
-              class="control-btn"
+              class="chip-btn"
               id="dialog-next-plate"
               aria-label={UI_COPY.en.modalNextPlate}
             >
@@ -71,7 +71,12 @@ import { UI_COPY } from '../data/portfolio';
           </div>
         </div>
 
-        <div class="dialog-thumbs" id="dialog-thumbs" role="group" aria-label={UI_COPY.en.modalPlates}>
+        <div
+          class="dialog-thumbs"
+          id="dialog-thumbs"
+          role="group"
+          aria-label={UI_COPY.en.modalPlates}
+        >
         </div>
       </div>
 
@@ -101,12 +106,12 @@ import { UI_COPY } from '../data/portfolio';
 
           <div class="dialog-block" id="dialog-evidence-block" hidden>
             <h3 data-i18n="modalEvidence">{UI_COPY.en.modalEvidence}</h3>
-            <p id="dialog-evidence" class="mono-meta"></p>
+            <p id="dialog-evidence" class="mono-text"></p>
           </div>
 
           <div class="dialog-block">
             <h3 data-i18n="modalTools">{UI_COPY.en.modalTools}</h3>
-            <ul id="dialog-tools" class="tool-list"></ul>
+            <ul id="dialog-tools" class="project-tech"></ul>
           </div>
 
           <div class="dialog-block">

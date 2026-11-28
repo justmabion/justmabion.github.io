@@ -1,103 +1,67 @@
 ---
 import { PROFILE, UI_COPY } from '../data/portfolio';
+
+const particles = [
+  { x: '16%', y: '28%', delay: '-1.3s', duration: '6.9s', size: '3px', opacity: '0.34' },
+  { x: '82%', y: '22%', delay: '-3.1s', duration: '7.4s', size: '4px', opacity: '0.32' },
+  { x: '70%', y: '76%', delay: '-0.6s', duration: '6.2s', size: '3px', opacity: '0.30' },
+];
 ---
 
-<section id="contact" class="contact-section" aria-labelledby="contact-heading">
-  <div class="container contact-grid">
-    <div class="contact-left" data-reveal="section">
-      <h2 id="contact-heading" class="section-title" data-i18n="contactHeading">
-        {UI_COPY.en.contactHeading}
-      </h2>
-      <p class="section-intro" data-i18n="contactLead">
-        {UI_COPY.en.contactLead}
-      </p>
+<section id="contact" class="section contact-section" aria-labelledby="contact-heading">
+  <div class="section-particles" aria-hidden="true">
+    {particles.map((p) => (
+      <span
+        class="sparkle"
+        style={`left:${p.x};top:${p.y};animation-delay:${p.delay};animation-duration:${p.duration};width:${p.size};height:${p.size};opacity:${p.opacity};`}
+      ></span>
+    ))}
+  </div>
 
-      <a href={PROFILE.emailHref} class="contact-email-big">
+  <div class="section-inner" data-reveal="section">
+    <h2 id="contact-heading" class="section-head" data-i18n="contactHead">
+      {UI_COPY.en.contactHead}
+    </h2>
+
+    <p class="contact-lead" data-i18n="contactLead">
+      {UI_COPY.en.contactLead}
+    </p>
+
+    <div class="contact-email-row">
+      <a href={PROFILE.emailHref} class="contact-email">
         {PROFILE.email}
       </a>
-
-      <div class="contact-actions">
-        <button type="button" class="btn-primary" id="copy-email-btn" data-i18n="copyEmail">
-          {UI_COPY.en.copyEmail}
-        </button>
-        <a
-          href={PROFILE.linkedinUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-secondary"
-        >
-          LinkedIn
-        </a>
-        <a
-          href={PROFILE.githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-secondary"
-        >
-          GitHub
-        </a>
-      </div>
-
-      <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
+      <button type="button" class="btn-accent" id="copy-email-btn" data-i18n="copyEmail">
+        {UI_COPY.en.copyEmail}
+      </button>
     </div>
 
-    <div class="contact-channels" data-reveal="section">
-      <a href={PROFILE.emailHref} class="channel-card">
-        <span class="channel-label" data-i18n="contactEmailLabel">
-          {UI_COPY.en.contactEmailLabel}
-        </span>
-        <span class="channel-value">{PROFILE.email}</span>
-      </a>
+    <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
 
-      <a href={PROFILE.phoneHref} class="channel-card">
-        <span class="channel-label" data-i18n="contactPhoneLabel">
-          {UI_COPY.en.contactPhoneLabel}
-        </span>
-        <span class="channel-value">{PROFILE.phoneDisplay}</span>
-      </a>
-
-      <a
-        href={PROFILE.linkedinUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="channel-card"
-      >
-        <span class="channel-label" data-i18n="contactLinkedinLabel">
-          {UI_COPY.en.contactLinkedinLabel}
-        </span>
-        <span class="channel-value">{PROFILE.linkedinDisplay}</span>
-      </a>
-
-      <a
-        href={PROFILE.githubUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="channel-card"
-      >
-        <span class="channel-label" data-i18n="contactGithubLabel">
-          {UI_COPY.en.contactGithubLabel}
-        </span>
-        <span class="channel-value">{PROFILE.githubDisplay}</span>
-      </a>
+    <div class="contact-links">
+      <a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <span class="contact-sep" aria-hidden="true">/</span>
+      <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+      <span class="contact-sep" aria-hidden="true">/</span>
+      <a href={PROFILE.phoneHref}>{PROFILE.phoneDisplay}</a>
     </div>
+
+    <p class="contact-loc">{PROFILE.location}</p>
   </div>
 </section>
 
 <footer class="site-footer">
-  <div class="container footer-inner">
-    <div>
-      <p class="footer-copy">
-        <strong>{PROFILE.name}</strong>
-        {' · '}
-        <span data-en={PROFILE.university.en} data-id={PROFILE.university.id}>
-          {PROFILE.university.en}
-        </span>
-      </p>
-      <p class="footer-copy" data-i18n="footerNote">{UI_COPY.en.footerNote}</p>
-    </div>
-
-    <a href="#top" class="footer-top-link" data-i18n="backToTop">
-      {UI_COPY.en.backToTop}
-    </a>
-  </div>
+  <p>
+    {PROFILE.name} &middot; 2026 &middot;{' '}
+    <span data-en={PROFILE.university.en} data-id={PROFILE.university.id}>
+      {PROFILE.university.en}
+    </span>
+  </p>
 </footer>
+
+<div class="statusbar" role="contentinfo" aria-label="Workspace status">
+  <span>&#9095; main &middot; justmabion.github.io</span>
+  <span class="statusbar-right" data-i18n="statusbarRight">
+    {UI_COPY.en.statusbarRight}
+  </span>
+</div>

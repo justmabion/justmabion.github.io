@@ -1,20 +1,26 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import BootOverlay from '../components/BootOverlay.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
+import AboutSection from '../components/AboutSection.astro';
 import WorksSection from '../components/WorksSection.astro';
-import PracticeSection from '../components/PracticeSection.astro';
+import PhilosophySection from '../components/PhilosophySection.astro';
+import JourneySection from '../components/JourneySection.astro';
 import ContactFooter from '../components/ContactFooter.astro';
 import ProjectModal from '../components/ProjectModal.astro';
 ---
 
 <Layout>
+  <BootOverlay />
   <Header />
-  <main id="main-content" tabindex="-1">
+  <main id="main-content" class="page-main" tabindex="-1">
     <Hero />
+    <AboutSection />
     <WorksSection />
-    <PracticeSection />
+    <PhilosophySection />
+    <JourneySection />
+    <ContactFooter />
   </main>
-  <ContactFooter />
   <ProjectModal />
 </Layout>

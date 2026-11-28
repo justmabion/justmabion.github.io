@@ -1,0 +1,31 @@
+---
+import { UI_COPY } from '../data/portfolio';
+---
+
+<div id="boot-overlay" class="boot-overlay" role="status" aria-label="Workspace loading">
+  <div class="boot-sequence">
+    <p class="boot-line" data-boot-step="1">
+      <span class="boot-dim">[</span><span class="boot-ok">OK</span><span class="boot-dim">]</span>{' '}
+      <span class="boot-path">~/workspace</span>{' '}
+      <span class="boot-dim">loaded</span>
+    </p>
+    <p class="boot-line" data-boot-step="2">
+      <span class="boot-dim">[</span><span class="boot-ok">OK</span><span class="boot-dim">]</span>{' '}
+      <span class="boot-path">astro/gsap</span>{' '}
+      <span class="boot-dim">v5.18.2</span>
+    </p>
+    <p class="boot-line" data-boot-step="3">
+      <span class="boot-dim">[</span><span class="boot-ok">OK</span><span class="boot-dim">]</span>{' '}
+      <span class="boot-path">nabil/portfolio</span>{' '}
+      <span class="boot-dim">ready on</span>{' '}
+      <span class="boot-accent">justmabion.github.io</span>
+    </p>
+    <p class="boot-line" data-boot-step="4" aria-hidden="true">
+      <span class="boot-prompt">&gt;</span><span class="boot-cursor-block"></span>
+    </p>
+  </div>
+
+  <button type="button" id="boot-skip-btn" class="chip-btn" data-i18n="bootSkip">
+    {UI_COPY.en.bootSkip}
+  </button>
+</div>

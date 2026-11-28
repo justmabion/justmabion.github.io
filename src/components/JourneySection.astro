@@ -1,0 +1,44 @@
+---
+import { JOURNEY_STEPS, UI_COPY } from '../data/portfolio';
+
+const particles = [
+  { x: '10%', y: '22%', delay: '-2.2s', duration: '7.0s', size: '3px', opacity: '0.30' },
+  { x: '89%', y: '42%', delay: '-4.0s', duration: '6.7s', size: '4px', opacity: '0.34' },
+  { x: '78%', y: '82%', delay: '-1.1s', duration: '7.5s', size: '3px', opacity: '0.32' },
+];
+---
+
+<section id="journey" class="section journey-section" aria-labelledby="journey-heading">
+  <div class="section-particles" aria-hidden="true">
+    {particles.map((p) => (
+      <span
+        class="sparkle"
+        style={`left:${p.x};top:${p.y};animation-delay:${p.delay};animation-duration:${p.duration};width:${p.size};height:${p.size};opacity:${p.opacity};`}
+      ></span>
+    ))}
+  </div>
+
+  <div class="section-inner">
+    <h2 id="journey-heading" class="section-head" data-reveal="section" data-i18n="journeyHead">
+      {UI_COPY.en.journeyHead}
+    </h2>
+
+    <div class="journey-track" id="journey-track">
+      <div class="journey-line" aria-hidden="true"></div>
+      <div class="journey-progress" id="journey-progress" aria-hidden="true"></div>
+
+      {JOURNEY_STEPS.map((step, index) => (
+        <div
+          class:list={['journey-node', index === 0 ? 'active' : '']}
+          data-journey-node={index}
+        >
+          <span class="jn-year">{step.year}</span>
+          <div class="jn-content">
+            <h3 data-en={step.title.en} data-id={step.title.id}>{step.title.en}</h3>
+            <p data-en={step.desc.en} data-id={step.desc.id}>{step.desc.en}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

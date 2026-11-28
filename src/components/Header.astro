@@ -2,22 +2,32 @@
 import { PROFILE, UI_COPY } from '../data/portfolio';
 ---
 
-<header class="site-header">
-  <div class="container header-inner">
-    <a href="#top" class="brand-mark" aria-label={PROFILE.name}>
-      <span>{PROFILE.name}<span class="brand-period" aria-hidden="true">.</span></span>
-    </a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="#hero" class="topbar-name">{PROFILE.name}</a>
 
-    <nav class="header-nav" aria-label="Primary navigation">
-      <a href="#works" class="nav-link" data-i18n="navWorks">{UI_COPY.en.navWorks}</a>
-      <a href="#practice" class="nav-link" data-i18n="navPractice">{UI_COPY.en.navPractice}</a>
-      <a href="#contact" class="nav-link" data-i18n="navContact">{UI_COPY.en.navContact}</a>
+    <nav class="topbar-nav" aria-label="Primary navigation">
+      <a href="#about" data-i18n="navAbout">{UI_COPY.en.navAbout}</a>
+      <a href="#work" data-i18n="navWork">{UI_COPY.en.navWork}</a>
+      <a href="#philosophy" data-i18n="navPhilosophy">{UI_COPY.en.navPhilosophy}</a>
+      <a href="#journey" data-i18n="navJourney">{UI_COPY.en.navJourney}</a>
+      <a href="#contact" data-i18n="navContact">{UI_COPY.en.navContact}</a>
     </nav>
 
-    <div class="header-controls">
+    <div class="topbar-controls">
       <button
         type="button"
-        class="control-btn desktop-only-control"
+        class="chip-btn desktop-control"
+        data-fx-toggle
+        aria-pressed="false"
+        aria-label={UI_COPY.en.fxAriaPause}
+      >
+        <span data-fx-label>{UI_COPY.en.fxPause}</span>
+      </button>
+
+      <button
+        type="button"
+        class="chip-btn desktop-control"
         data-lang-toggle
         aria-pressed="false"
         aria-label={UI_COPY.en.langAria}
@@ -27,17 +37,17 @@ import { PROFILE, UI_COPY } from '../data/portfolio';
 
       <button
         type="button"
-        class="control-btn desktop-only-control"
+        class="chip-btn desktop-control"
         data-theme-toggle
-        aria-pressed="false"
-        aria-label={UI_COPY.en.themeAriaDark}
+        aria-pressed="true"
+        aria-label={UI_COPY.en.themeAriaLight}
       >
-        <span data-theme-label>{UI_COPY.en.themeToDark}</span>
+        <span data-theme-label>{UI_COPY.en.themeToLight}</span>
       </button>
 
       <button
         type="button"
-        class="control-btn mobile-menu-btn"
+        class="chip-btn mobile-menu-btn"
         id="mobile-menu-toggle"
         aria-expanded="false"
         aria-controls="mobile-nav-drawer"
@@ -48,24 +58,42 @@ import { PROFILE, UI_COPY } from '../data/portfolio';
   </div>
 
   <div id="mobile-nav-drawer" class="mobile-drawer" hidden>
-    <nav class="container mobile-drawer-inner" aria-label="Mobile navigation">
-      <a href="#works" class="mobile-drawer-link" data-mobile-nav-link>
-        <span data-i18n="navWorks">{UI_COPY.en.navWorks}</span>
-        <span class="mono-meta" aria-hidden="true">01</span>
+    <nav class="mobile-drawer-inner" aria-label="Mobile navigation">
+      <a href="#about" class="mobile-drawer-link" data-mobile-nav-link>
+        <span data-i18n="navAbout">{UI_COPY.en.navAbout}</span>
+        <span class="mono-text" aria-hidden="true">01</span>
       </a>
-      <a href="#practice" class="mobile-drawer-link" data-mobile-nav-link>
-        <span data-i18n="navPractice">{UI_COPY.en.navPractice}</span>
-        <span class="mono-meta" aria-hidden="true">02</span>
+      <a href="#work" class="mobile-drawer-link" data-mobile-nav-link>
+        <span data-i18n="navWork">{UI_COPY.en.navWork}</span>
+        <span class="mono-text" aria-hidden="true">02</span>
+      </a>
+      <a href="#philosophy" class="mobile-drawer-link" data-mobile-nav-link>
+        <span data-i18n="navPhilosophy">{UI_COPY.en.navPhilosophy}</span>
+        <span class="mono-text" aria-hidden="true">03</span>
+      </a>
+      <a href="#journey" class="mobile-drawer-link" data-mobile-nav-link>
+        <span data-i18n="navJourney">{UI_COPY.en.navJourney}</span>
+        <span class="mono-text" aria-hidden="true">04</span>
       </a>
       <a href="#contact" class="mobile-drawer-link" data-mobile-nav-link>
         <span data-i18n="navContact">{UI_COPY.en.navContact}</span>
-        <span class="mono-meta" aria-hidden="true">03</span>
+        <span class="mono-text" aria-hidden="true">05</span>
       </a>
 
       <div class="mobile-drawer-controls">
         <button
           type="button"
-          class="control-btn"
+          class="chip-btn"
+          data-fx-toggle
+          aria-pressed="false"
+          aria-label={UI_COPY.en.fxAriaPause}
+        >
+          <span data-fx-label>{UI_COPY.en.fxPause}</span>
+        </button>
+
+        <button
+          type="button"
+          class="chip-btn"
           data-lang-toggle
           aria-pressed="false"
           aria-label={UI_COPY.en.langAria}
@@ -75,12 +103,12 @@ import { PROFILE, UI_COPY } from '../data/portfolio';
 
         <button
           type="button"
-          class="control-btn"
+          class="chip-btn"
           data-theme-toggle
-          aria-pressed="false"
-          aria-label={UI_COPY.en.themeAriaDark}
+          aria-pressed="true"
+          aria-label={UI_COPY.en.themeAriaLight}
         >
-          <span data-theme-label>{UI_COPY.en.themeToDark}</span>
+          <span data-theme-label>{UI_COPY.en.themeToLight}</span>
         </button>
       </div>
     </nav>

@@ -28,7 +28,6 @@ export interface ProjectItem {
   role: LocalizedText;
   category: ProjectCategory;
   categoryLabel: LocalizedText;
-  layoutVariant: 'flagship' | 'exhibition';
   summary: LocalizedText;
   concept: LocalizedText;
   execution: LocalizedText;
@@ -41,17 +40,26 @@ export interface ProjectItem {
   gallery: ProjectImage[];
 }
 
-export interface DisciplineItem {
-  index: string;
+export interface PhilosophyItem {
+  num: string;
+  lead: LocalizedText;
+  body: LocalizedText;
+}
+
+export interface JourneyStep {
+  year: string;
   title: LocalizedText;
-  description: LocalizedText;
-  tools: string[];
-  relatedProjects: string[];
+  desc: LocalizedText;
+}
+
+export interface StatItem {
+  num: string;
+  label: LocalizedText;
 }
 
 export const PROFILE = {
   name: 'Muhammad Nabil Fikri',
-  shortMark: 'Nabil Fikri',
+  portraitSrc: '/images/hero-portrait.webp',
   university: {
     en: '5th semester student at Universitas Negeri Semarang',
     id: 'Mahasiswa semester 5 di Universitas Negeri Semarang',
@@ -66,6 +74,30 @@ export const PROFILE = {
   githubDisplay: 'github.com/justmabion',
   location: 'Semarang, Indonesia',
 } as const;
+
+export const ABOUT_STATS: StatItem[] = [
+  {
+    num: '6',
+    label: {
+      en: 'Documented Projects',
+      id: 'Proyek Terdokumentasi',
+    },
+  },
+  {
+    num: '2',
+    label: {
+      en: '1st Place Video Awards',
+      id: 'Juara 1 Kompetisi Video',
+    },
+  },
+  {
+    num: '96.62%',
+    label: {
+      en: 'YOLOv8s Plate mAP@50',
+      id: 'Akurasi Pelat YOLOv8s mAP@50',
+    },
+  },
+];
 
 export const PROJECTS: ProjectItem[] = [
   {
@@ -85,51 +117,50 @@ export const PROJECTS: ProjectItem[] = [
       en: 'Software & Web',
       id: 'Perangkat Lunak & Web',
     },
-    layoutVariant: 'flagship',
     summary: {
-      en: 'Digital ordering and management information system connecting customer QR ordering, 3D seat selection, kitchen queues, and owner sales reports in one web app.',
-      id: 'Sistem informasi pemesanan dan manajemen digital yang menghubungkan pemesanan QR pelanggan, pemilihan meja 3D, antrean dapur, dan laporan penjualan pemilik dalam satu aplikasi web.',
+      en: 'Digital ordering and management information system with table QR ordering, Three.js 3D seat selection, Server-Sent Events live tracking, kitchen queues, and owner sales analytics.',
+      id: 'Sistem informasi pemesanan dan manajemen digital dengan pemesanan QR meja, pemilih kursi 3D Three.js, pelacakan langsung Server-Sent Events, antrean dapur, dan analitik penjualan pemilik.',
     },
     concept: {
       en: 'Website digital ordering and management information system for Burjo Mang Kusnadi, connecting customer ordering, restaurant staff operations, and owner analytics within one web application.',
-      id: 'Aplikasi web pemesanan digital dan sistem informasi manajemen untuk Burjo Mang Kusnadi yang menghubungkan alur pemesanan pelanggan, operasional staf restoran, dan analitik pemilik dalam satu sistem terpadu.',
+      id: 'Aplikasi web pemesanan digital dan sistem informasi manajemen untuk Burjo Mang Kusnadi yang menghubungkan pemesanan pelanggan, operasional staf restoran, dan analitik pemilik dalam satu aplikasi web.',
     },
     execution: {
       en: 'The application supports table-based QR ordering and pre-orders, an interactive 3D seat selector, live order tracking, and QRIS sandbox payments. Staff can manage kitchen queues, cashier orders, and menu availability, while owners can monitor sales, update menus, and generate reports.',
-      id: 'Aplikasi ini mendukung pemesanan berbasis QR di meja dan pre-order, pemilih tempat duduk 3D interaktif, pelacakan pesanan langsung, serta simulasi pembayaran QRIS. Staf dapat mengelola antrean dapur, kasir, dan ketersediaan menu, sementara pemilik memantau penjualan, memperbarui menu, dan membuat laporan.',
+      id: 'Aplikasi mendukung pemesanan berbasis QR di meja dan pre-order, pemilih tempat duduk 3D interaktif, pelacakan pesanan langsung, serta simulasi pembayaran QRIS. Staf mengelola antrean dapur, kasir, dan ketersediaan menu, sementara pemilik memantau penjualan, memperbarui menu, dan membuat laporan.',
     },
     takeaway: {
-      en: 'Built with a responsive HTML, CSS, and JavaScript frontend paired with Node.js and SQLite, using Server-Sent Events for live updates and Three.js for seating visualization. The project explores how clear interface design and connected workflows simplify restaurant operations.',
-      id: 'Dibangun menggunakan frontend responsif HTML, CSS, dan JavaScript bersama Node.js dan SQLite, memanfaatkan Server-Sent Events untuk pembaruan langsung dan Three.js untuk visualisasi tata letak kursi. Proyek ini mengeksplorasi bagaimana antarmuka yang jelas dan alur kerja terhubung menyederhanakan operasional restoran.',
+      en: 'Built with HTML, CSS, JavaScript, Node.js, and SQLite, using Server-Sent Events for real-time updates and Three.js for seating visualization. The project explores how interface design and connected workflows simplify restaurant operations.',
+      id: 'Dibangun menggunakan HTML, CSS, JavaScript, Node.js, dan SQLite, memanfaatkan Server-Sent Events untuk pembaruan langsung dan Three.js untuk visualisasi kursi. Proyek ini mengeksplorasi bagaimana desain antarmuka dan alur kerja terhubung menyederhanakan operasional restoran.',
     },
-    tools: ['HTML', 'CSS', 'JavaScript', 'Node.js', 'SQLite', 'Three.js', 'Server-Sent Events'],
+    tools: ['Node.js', 'SQLite', 'Three.js', 'SSE', 'HTML/CSS/JS'],
     links: [
       {
         label: {
-          en: 'View GitHub Repository',
-          id: 'Buka Repositori GitHub',
+          en: 'GitHub Repository',
+          id: 'Repositori GitHub',
         },
         url: 'https://github.com/justmabion/webSIM',
       },
     ],
     cover: {
       src: '/images/projects/burjo-overview.webp',
-      width: 685,
-      height: 438,
+      width: 1331,
+      height: 853,
       caption: {
         en: 'Desktop ordering interface, 3D seat selector, staff queue panel, owner sales summary, and mobile QR menu.',
         id: 'Antarmuka pemesanan desktop, pemilih kursi 3D, panel antrean staf, ringkasan penjualan pemilik, dan menu QR mobile.',
       },
       alt: {
-        en: 'Screens from the Burjo Mang Kusnadi web application showing menu list, 3D table map, order tracking, staff queue, owner sales analytics, and mobile ordering.',
-        id: 'Tangkapan layar aplikasi web Burjo Mang Kusnadi yang menampilkan daftar menu, peta meja 3D, pelacakan pesanan, antrean staf, analitik penjualan pemilik, dan pemesanan mobile.',
+        en: 'Screens from Burjo Mang Kusnadi web application showing menu list, 3D seating map, live order tracking, kitchen queue, owner dashboard, and mobile QR menu.',
+        id: 'Tangkapan layar aplikasi web Burjo Mang Kusnadi menampilkan daftar menu, peta kursi 3D, pelacakan pesanan, antrean dapur, dasbor pemilik, dan menu QR mobile.',
       },
     },
     gallery: [
       {
         src: '/images/projects/burjo-overview.webp',
-        width: 685,
-        height: 438,
+        width: 1331,
+        height: 853,
         caption: {
           en: 'Full system overview across customer, staff, owner, and mobile interfaces.',
           id: 'Gambaran menyeluruh sistem pada antarmuka pelanggan, staf, pemilik, dan mobile.',
@@ -141,36 +172,36 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         src: '/images/projects/burjo-desktop-3d.webp',
-        width: 452,
-        height: 142,
+        width: 881,
+        height: 290,
         caption: {
-          en: 'Desktop menu catalog and Three.js interactive 3D seat selector modal.',
+          en: 'Desktop menu catalog and interactive Three.js 3D seat selector modal.',
           id: 'Katalog menu desktop dan modal pemilih tempat duduk 3D interaktif berbasis Three.js.',
         },
         alt: {
-          en: 'Desktop menu view next to the interactive 3D seating plan modal.',
+          en: 'Desktop menu view beside the interactive 3D seating plan modal.',
           id: 'Tampilan menu desktop berdampingan dengan modal denah kursi 3D interaktif.',
         },
       },
       {
         src: '/images/projects/burjo-ops.webp',
-        width: 452,
-        height: 285,
+        width: 881,
+        height: 555,
         caption: {
-          en: 'Live order status, kitchen queue board, owner sales summary, and menu editor.',
-          id: 'Status pesanan langsung, papan antrean dapur, ringkasan penjualan pemilik, dan editor menu.',
+          en: 'Live order tracking, staff kitchen queue board, owner sales analytics, and menu editor.',
+          id: 'Pelacakan pesanan langsung, papan antrean dapur staf, analitik penjualan pemilik, dan editor menu.',
         },
         alt: {
-          en: 'Four operational views: customer order tracking, staff kitchen queue, owner sales dashboard, and menu price editor.',
-          id: 'Empat tampilan operasional: pelacakan pesanan pelanggan, antrean dapur staf, dasbor penjualan pemilik, dan editor harga menu.',
+          en: 'Four operational views: customer order tracking, staff kitchen queue, owner sales summary, and menu editor.',
+          id: 'Empat tampilan operasional: pelacakan pesanan pelanggan, antrean dapur staf, ringkasan penjualan pemilik, dan editor menu.',
         },
       },
       {
         src: '/images/projects/burjo-mobile.webp',
-        width: 198,
-        height: 430,
+        width: 385,
+        height: 838,
         caption: {
-          en: 'Mobile QR ordering flow with category tabs and sticky cart bar.',
+          en: 'Mobile QR ordering flow with category tabs and cart bar.',
           id: 'Alur pemesanan QR mobile dengan tab kategori dan bilah keranjang.',
         },
         alt: {
@@ -197,24 +228,23 @@ export const PROJECTS: ProjectItem[] = [
       en: 'Game & 3D',
       id: 'Game & 3D',
     },
-    layoutVariant: 'flagship',
     summary: {
-      en: 'Ongoing atmospheric 3D adventure coursework project built in Unity 6 URP and Blender, focusing on nocturnal forest lighting, layered fog, and environmental storytelling.',
-      id: 'Proyek kuliah game petualangan 3D atmosferik yang sedang berjalan di Unity 6 URP dan Blender, berfokus pada pencahayaan hutan malam, kabut berlapis, dan penceritaan visual lingkungan.',
+      en: 'Ongoing 3D adventure coursework project built in Unity 6 URP and Blender, exploring nocturnal forest lighting, layered fog, custom color grading, and flow-mapped rivers.',
+      id: 'Proyek kuliah game petualangan 3D yang sedang berjalan di Unity 6 URP dan Blender, mengeksplorasi pencahayaan hutan malam, kabut berlapis, gradasi warna khusus, dan sungai flow map.',
     },
     concept: {
       en: 'Game Forest is an ongoing university coursework project exploring atmospheric 3D adventure game development in Unity 6, with a focus on nocturnal forest environments and visual storytelling.',
-      id: 'Game Forest adalah proyek kuliah yang sedang berlangsung untuk mengeksplorasi pengembangan game petualangan 3D atmosferik di Unity 6, dengan fokus pada lingkungan hutan malam dan penceritaan visual.',
+      id: 'Game Forest adalah proyek kuliah yang sedang berjalan untuk mengeksplorasi pengembangan game petualangan 3D atmosferik di Unity 6, berfokus pada lingkungan hutan malam dan penceritaan visual.',
     },
     execution: {
       en: 'The first map features a moonlit forest trail, a cabin, a broken bridge, player movement and animation, layered fog, and custom wilderness color grading. The second map is in development, with sculpted terrain, PBR textures, a flow-mapped river, instanced grass, and animated mist.',
-      id: 'Peta pertama menampilkan jalur hutan di bawah cahaya bulan, kabin kayu, jembatan rusak, pergerakan serta animasi pemain, kabut berlapis, dan gradasi warna alam liar khusus. Peta kedua sedang dikembangkan dengan terrain pahatan, tekstur PBR, sungai berbasis flow map, rumput instanced, dan kabut bergerak.',
+      id: 'Peta pertama menghadirkan jalur hutan di bawah cahaya bulan, kabin kayu, jembatan rusak, pergerakan dan animasi pemain, kabut berlapis, serta gradasi warna alam liar. Peta kedua sedang dikembangkan dengan terrain pahatan, tekstur PBR, sungai flow-mapped, rumput instanced, dan kabut bergerak.',
     },
     takeaway: {
-      en: 'The project combines Unity 6 Universal Render Pipeline and Blender for mesh sculpting, texture baking, and flow maps. It investigates how lighting, shaders, environmental composition, and rendering optimization work together in a playable scene.',
-      id: 'Proyek ini memadukan Unity 6 Universal Render Pipeline dan Blender untuk pemahatan mesh, baking tekstur, serta pembuatan flow map. Proyek ini mengkaji bagaimana pencahayaan, shader, komposisi lingkungan, dan optimasi rendering mendukung dunia yang dapat dimainkan.',
+      en: 'Combines Unity 6 Universal Render Pipeline and Blender for mesh sculpting, texture baking, and flow maps. Investigates how lighting, shaders, environmental composition, and rendering optimization support a playable scene.',
+      id: 'Memadukan Unity 6 Universal Render Pipeline dan Blender untuk pemahatan mesh, baking tekstur, dan flow map. Mengkaji bagaimana pencahayaan, shader, komposisi lingkungan, dan optimasi rendering mendukung dunia yang dapat dimainkan.',
     },
-    tools: ['Unity 6', 'URP', 'Blender', 'PBR Texturing', 'Flow Maps', 'Custom Shaders'],
+    tools: ['Unity 6', 'URP', 'Blender', 'PBR Texturing', 'Flow Maps'],
     evidence: {
       en: 'Ongoing coursework: Map 1 playable, Map 2 in active development',
       id: 'Proyek kuliah berjalan: Peta 1 dapat dimainkan, Peta 2 dalam pengembangan',
@@ -226,8 +256,8 @@ export const PROJECTS: ProjectItem[] = [
     },
     cover: {
       src: '/images/projects/game-forest-hero.webp',
-      width: 622,
-      height: 312,
+      width: 1212,
+      height: 608,
       caption: {
         en: 'Map 1: moonlit cabin entrance, playable character, layered nocturnal fog, and wilderness color grading.',
         id: 'Peta 1: pintu masuk kabin di bawah cahaya bulan, karakter pemain, kabut malam berlapis, dan gradasi warna hutan.',
@@ -240,8 +270,8 @@ export const PROJECTS: ProjectItem[] = [
     gallery: [
       {
         src: '/images/projects/game-forest-hero.webp',
-        width: 622,
-        height: 312,
+        width: 1212,
+        height: 608,
         caption: {
           en: 'Cabin exterior and forest clearing under moonlight in Unity 6 URP.',
           id: 'Bagian luar kabin dan jalur pembuka hutan di bawah cahaya bulan pada Unity 6 URP.',
@@ -253,11 +283,11 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         src: '/images/projects/game-forest-trail.webp',
-        width: 326,
-        height: 181,
+        width: 633,
+        height: 353,
         caption: {
-          en: 'Dark forest pathway showcasing depth fog and foliage silhouette framing.',
-          id: 'Jalur hutan gelap yang menonjolkan kabut kedalaman dan komposisi siluet pepohonan.',
+          en: 'Dark forest pathway showcasing depth fog and foliage silhouettes.',
+          id: 'Jalur hutan gelap yang menonjolkan kabut kedalaman dan siluet pepohonan.',
         },
         alt: {
           en: 'Character walking along a dimly lit 3D forest path surrounded by tall trees and mist.',
@@ -266,11 +296,11 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         src: '/images/projects/game-forest-bridge.webp',
-        width: 325,
-        height: 183,
+        width: 634,
+        height: 356,
         caption: {
-          en: 'Broken bridge overlooking a misty ravine in the first map.',
-          id: 'Jembatan rusak di tepi jurang berkabut pada peta pertama.',
+          en: 'Broken wooden bridge overlooking a misty ravine in the first map.',
+          id: 'Jembatan kayu rusak di tepi jurang berkabut pada peta pertama.',
         },
         alt: {
           en: '3D game screenshot of a broken wooden bridge extending into thick blue forest mist.',
@@ -296,10 +326,9 @@ export const PROJECTS: ProjectItem[] = [
       en: 'AI & Computer Vision',
       id: 'AI & Computer Vision',
     },
-    layoutVariant: 'flagship',
     summary: {
-      en: 'Collaborative computer vision pipeline combining YOLOv8s, EasyOCR, and ResNet50 to identify vehicle types, body colors, Indonesian license plates, and registration regions.',
-      id: 'Pipeline computer vision kolaboratif yang menggabungkan YOLOv8s, EasyOCR, dan ResNet50 untuk mengenali jenis kendaraan, warna bodi, nomor pelat Indonesia, dan wilayah registrasi.',
+      en: 'Multi-model computer vision pipeline integrating YOLOv8s, EasyOCR, and ResNet50 to detect vehicle types, body colors, Indonesian plates (96.62% mAP@50), and registration regions.',
+      id: 'Pipeline computer vision multi-model yang mengintegrasikan YOLOv8s, EasyOCR, dan ResNet50 untuk mengenali jenis kendaraan, warna bodi, pelat nomor Indonesia (96.62% mAP@50), dan wilayah registrasi.',
     },
     concept: {
       en: 'A collaborative image processing project that identifies vehicle types, body colors, Indonesian license plate numbers, and registration regions from vehicle images.',
@@ -310,10 +339,10 @@ export const PROJECTS: ProjectItem[] = [
       id: 'Pipeline mengintegrasikan deteksi objek berbasis YOLO, EasyOCR, dan klasifikasi warna ResNet50. Pra-pemrosesan citra, augmentasi, pemotongan pelat, koreksi OCR, dan pencocokan spasial menghubungkan tiap model menjadi satu alur deteksi terpadu.',
     },
     takeaway: {
-      en: 'The YOLOv8s license plate detector achieved 96.62% mAP@50 and 74.39% mAP@50-95 on the notebook evaluation. The project demonstrates how separate computer vision models can be evaluated and integrated into a practical recognition workflow.',
-      id: 'Detektor pelat nomor YOLOv8s mencapai 96.62% mAP@50 dan 74.39% mAP@50-95 pada evaluasi notebook. Proyek ini menunjukkan bagaimana beberapa model computer vision yang terpisah dapat dievaluasi dan diintegrasikan ke dalam sistem pengenalan yang praktis.',
+      en: 'The YOLOv8s license plate detector achieved 96.62% mAP@50 and 74.39% mAP@50-95 on the notebook evaluation, demonstrating how separate computer vision models can be evaluated and integrated into a practical recognition workflow.',
+      id: 'Detektor pelat nomor YOLOv8s mencapai 96.62% mAP@50 dan 74.39% mAP@50-95 pada evaluasi notebook, menunjukkan bagaimana model computer vision terpisah dapat dievaluasi dan diintegrasikan ke sistem pengenalan praktis.',
     },
-    tools: ['YOLOv8s', 'EasyOCR', 'ResNet50', 'Python', 'OpenCV', 'Google Colab'],
+    tools: ['YOLOv8s', 'EasyOCR', 'ResNet50', 'Python', 'Google Colab'],
     evidence: {
       en: '96.62% mAP@50 and 74.39% mAP@50-95 (YOLOv8s plate detector evaluation)',
       id: '96.62% mAP@50 dan 74.39% mAP@50-95 (evaluasi detektor pelat YOLOv8s)',
@@ -325,8 +354,8 @@ export const PROJECTS: ProjectItem[] = [
     },
     cover: {
       src: '/images/projects/sidik-combined.webp',
-      width: 684,
-      height: 252,
+      width: 1328,
+      height: 489,
       caption: {
         en: 'Combined plate, vehicle type, and color detection output alongside ResNet50 color classifier predictions.',
         id: 'Visualisasi deteksi gabungan pelat nomor, jenis, dan warna kendaraan bersama hasil prediksi warna ResNet50.',
@@ -339,8 +368,8 @@ export const PROJECTS: ProjectItem[] = [
     gallery: [
       {
         src: '/images/projects/sidik-combined.webp',
-        width: 684,
-        height: 252,
+        width: 1328,
+        height: 489,
         caption: {
           en: 'Combined inference visualization (truck, yellow, plate AB 8567 FC) and ResNet50 body color predictions.',
           id: 'Visualisasi inferensi gabungan (truk, kuning, pelat AB 8567 FC) dan prediksi warna bodi ResNet50.',
@@ -352,8 +381,8 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         src: '/images/projects/sidik-metrics.webp',
-        width: 682,
-        height: 147,
+        width: 1323,
+        height: 280,
         caption: {
           en: 'YOLOv8s training curves, normalized confusion matrix, and image preprocessing/segmentation stages.',
           id: 'Grafik pelatihan YOLOv8s, confusion matrix ternormalisasi, serta tahapan pra-pemrosesan dan segmentasi citra.',
@@ -382,24 +411,23 @@ export const PROJECTS: ProjectItem[] = [
       en: 'Media & Film',
       id: 'Media & Film',
     },
-    layoutVariant: 'exhibition',
     summary: {
-      en: 'Self-initiated creative video competition team combining storytelling, visual direction, and cinematography, winning 1st Place at Digital Canvas 2025 and PEDITION 2026.',
-      id: 'Tim proyek mandiri untuk kompetisi video kreatif yang memadukan penceritaan, arahan visual, dan sinematografi, meraih Juara 1 Digital Canvas 2025 dan Juara 1 Short Movie PEDITION 2026.',
+      en: 'Self-initiated creative video competition team combining storytelling, visual direction, and cinematography. 1st Place at Digital Canvas 2025 and Short Movie PEDITION 2026.',
+      id: 'Tim proyek mandiri kompetisi video kreatif yang memadukan penceritaan, arahan visual, dan sinematografi. Meraih Juara 1 Digital Canvas 2025 dan Short Movie PEDITION 2026.',
     },
     concept: {
       en: 'This was a self-initiated group project formed to participate in creative video competitions. The team developed video concepts by combining storytelling, visual direction, and cinematography to communicate ideas through short-form audiovisual works.',
-      id: 'Proyek kelompok mandiri yang dibentuk untuk mengikuti kompetisi video kreatif. Tim mengembangkan konsep video dengan menggabungkan penceritaan, arahan visual, dan sinematografi guna menyampaikan gagasan melalui karya audiovisual berdurasi pendek.',
+      id: 'Proyek kelompok mandiri untuk mengikuti kompetisi video kreatif. Tim mengembangkan konsep video dengan menggabungkan penceritaan, arahan visual, dan sinematografi melalui karya audiovisual berdurasi pendek.',
     },
     execution: {
-      en: 'My role focused on story development and cinematography, adapting both narrative and visual execution to real production conditions. During filming, we handled limited lighting equipment, shifting shooting schedules that changed the intended atmosphere, and unexpected constraints requiring script adjustments while preserving the core message through framing, lighting, and visual details.',
-      id: 'Peran saya berfokus pada pengembangan cerita dan sinematografi dengan menyesuaikan naskah serta eksekusi visual terhadap kondisi produksi di lapangan. Saat syuting, kami menghadapi keterbatasan pencahayaan, perubahan jadwal yang memengaruhi suasana, serta kondisi tak terduga yang menuntut penyesuaian alur sambil menjaga pesan utama melalui framing, cahaya, dan detail visual.',
+      en: 'My role focused on story development and cinematography, adapting both narrative and visual execution to real production conditions: limited lighting gear, shifting shooting schedules, and unexpected on-set constraints requiring script adjustments while preserving the core message.',
+      id: 'Peran saya berfokus pada pengembangan cerita dan sinematografi dengan menyesuaikan naskah serta eksekusi visual pada kondisi lapangan: keterbatasan pencahayaan, perubahan jadwal syuting, dan kendala tak terduga sambil menjaga pesan inti cerita.',
     },
     takeaway: {
-      en: 'Through these competitions, I learned to shape an idea into a structured story under real production limits, communicate concepts clearly, incorporate team perspectives, and make practical on-set decisions so the final film stays aligned with its original concept.',
-      id: 'Melalui kompetisi ini, saya belajar membentuk gagasan menjadi cerita terstruktur di tengah keterbatasan produksi, mengomunikasikan konsep dengan jelas, menampung sudut pandang tim, dan mengambil keputusan praktis di lokasi agar hasil akhir tetap selaras dengan konsep awal.',
+      en: 'Learned to shape an idea into a structured story under real production limits, communicate concepts clearly, incorporate team perspectives, and make practical on-set decisions aligned with the original concept.',
+      id: 'Belajar membentuk gagasan menjadi cerita terstruktur di tengah keterbatasan produksi, mengomunikasikan konsep dengan jelas, menampung masukan tim, dan mengambil keputusan praktis di lokasi syuting.',
     },
-    tools: ['Story Development', 'Cinematography', 'Camera Operation', 'Visual Direction'],
+    tools: ['Story Writing', 'Cinematography', 'Camera Operation', 'Visual Direction'],
     evidence: {
       en: '1st Place Digital Canvas 2025 (Kelompok JOS) & 1st Place Short Movie PEDITION 2026',
       id: 'Juara 1 Digital Canvas 2025 (Kelompok JOS) & Juara 1 Short Movie PEDITION 2026',
@@ -407,23 +435,23 @@ export const PROJECTS: ProjectItem[] = [
     links: [
       {
         label: {
-          en: 'Watch Instagram Reel 1',
-          id: 'Tonton Instagram Reel 1',
+          en: 'Instagram Reel 1',
+          id: 'Instagram Reel 1',
         },
         url: 'https://www.instagram.com/reel/DZAhhqrK9fUViU2ySEo2UqpSkOfdGtTOpCef3U0/?stkn=Z3ZtbXp1aHRnYzV2',
       },
       {
         label: {
-          en: 'Watch Instagram Reel 2',
-          id: 'Tonton Instagram Reel 2',
+          en: 'Instagram Reel 2',
+          id: 'Instagram Reel 2',
         },
         url: 'https://www.instagram.com/reels/DQHkosLCX_M/',
       },
     ],
     cover: {
       src: '/images/projects/video-overview.webp',
-      width: 690,
-      height: 401,
+      width: 1346,
+      height: 803,
       caption: {
         en: 'Award posters for Juara 1 Digital Canvas 2025 and Juara 1 Short Movie PEDITION 2026 alongside film stills.',
         id: 'Poster penghargaan Juara 1 Digital Canvas 2025 dan Juara 1 Short Movie PEDITION 2026 beserta cuplikan adegan film.',
@@ -436,8 +464,8 @@ export const PROJECTS: ProjectItem[] = [
     gallery: [
       {
         src: '/images/projects/video-awards.webp',
-        width: 451,
-        height: 261,
+        width: 880,
+        height: 521,
         caption: {
           en: 'Juara 1 Digital Canvas 2025 (Kelompok JOS) and Juara 1 Short Movie PEDITION 2026 ("404: Humanity Not Found").',
           id: 'Juara 1 Digital Canvas 2025 (Kelompok JOS) dan Juara 1 Short Movie PEDITION 2026 ("404: Humanity Not Found").',
@@ -449,8 +477,8 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         src: '/images/projects/video-stills-cookies.webp',
-        width: 225,
-        height: 260,
+        width: 438,
+        height: 518,
         caption: {
           en: 'Warm close-up framing and prop continuity stills from the JOS Cookies sequence.',
           id: 'Framing close-up hangat dan cuplikan properti dari rangkaian adegan JOS Cookies.',
@@ -462,8 +490,8 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         src: '/images/projects/video-stills-film.webp',
-        width: 612,
-        height: 137,
+        width: 1174,
+        height: 251,
         caption: {
           en: 'Contrast and lighting studies from the 2035 smartphone scene and monochrome desk shot.',
           id: 'Eksplorasi kontras dan pencahayaan dari adegan ponsel 2035 dan bidikan meja monokrom.',
@@ -492,24 +520,23 @@ export const PROJECTS: ProjectItem[] = [
       en: 'Hardware & IoT',
       id: 'Perangkat Keras & IoT',
     },
-    layoutVariant: 'exhibition',
     summary: {
-      en: 'Group class IoT wearable chest strap prototype with ESP32 and body sensors paired with a real-time web monitoring dashboard for physical activity awareness.',
-      id: 'Purwarupa chest strap wearable IoT proyek kelas berbasis ESP32 dan sensor tubuh yang terintegrasi dengan dasbor web pemantauan real-time untuk kesadaran aktivitas fisik.',
+      en: 'IoT wearable chest strap prototype built with ESP32, breadboard wiring, and body sensors, connected to a real-time web dashboard for physical activity monitoring.',
+      id: 'Purwarupa chest strap wearable IoT berbasis ESP32, pengkabelan breadboard, dan sensor tubuh yang terhubung dengan dasbor web pemantauan aktivitas fisik secara real-time.',
     },
     concept: {
-      en: 'SINTARA (Sistem Integritas Tubuh dan Aktivitas Real-Time) is a group class project that developed an IoT wearable chest strap for monitoring users physical conditions and activities in real time, motivated by sedentary, screen-dependent lifestyles.',
-      id: 'SINTARA (Sistem Integritas Tubuh dan Aktivitas Real-Time) adalah proyek kelas berkelompok yang mengembangkan chest strap wearable IoT untuk memantau kondisi fisik dan aktivitas pengguna secara real-time, dilatarbelakangi gaya hidup sedentari yang bergantung pada layar.',
+      en: 'SINTARA (Sistem Integritas Tubuh dan Aktivitas Real-Time) is a group class project that developed an IoT wearable chest strap for monitoring users physical conditions and activities in real time, initiated from concerns about sedentary, screen-dependent lifestyles.',
+      id: 'SINTARA (Sistem Integritas Tubuh dan Aktivitas Real-Time) adalah proyek kelas berkelompok yang mengembangkan chest strap wearable IoT untuk memantau kondisi fisik dan aktivitas secara real-time, berangkat dari kekhawatiran gaya hidup sedentari.',
     },
     execution: {
-      en: 'My main contribution focused on hardware development: arranging jumper wiring on the breadboard, connecting sensors, and testing component placement on the body. We resolved wiring errors and placement issues through repeated testing, and when the ESP32 failed to operate, I helped troubleshoot and identify the damaged unit so it could be replaced.',
-      id: 'Kontribusi utama saya berfokus pada pengembangan perangkat keras: merangkai kabel jumper di breadboard, menghubungkan sensor, dan menguji posisi pemasangan di tubuh. Kami menyelesaikan kendala pengkabelan serta penempatan sensor melalui pengujian berulang, termasuk melacak kerusakan saat ESP32 gagal beroperasi agar komponen dapat diganti.',
+      en: 'Focused on hardware development: arranging jumper wiring on the breadboard, connecting sensors, and testing component placement on the body. Resolved wiring and placement faults through iterative testing, and diagnosed a damaged ESP32 unit so it could be replaced.',
+      id: 'Berfokus pada pengembangan perangkat keras: merangkai kabel jumper di breadboard, menghubungkan sensor, dan menguji posisi pemasangan di tubuh. Menyelesaikan kesalahan wiring dan penempatan lewat pengujian berulang serta melacak kerusakan ESP32 agar dapat diganti.',
     },
     takeaway: {
-      en: 'The project built practical skills in IoT hardware assembly, sensor integration, wiring, and fault diagnosis, while reinforcing cross-role coordination between hardware prototyping and web dashboard development.',
-      id: 'Proyek ini memberi pengalaman praktis dalam perakitan perangkat keras IoT, integrasi sensor, pengkabelan, dan pelacakan gangguan, sekaligus memperkuat koordinasi lintas peran antara purwarupa perangkat keras dan pengembangan dasbor web.',
+      en: 'Built hands-on experience in IoT hardware assembly, sensor integration, and fault diagnosis while coordinating hardware engineering with the web dashboard team.',
+      id: 'Membangun pengalaman langsung dalam perakitan perangkat keras IoT, integrasi sensor, dan pelacakan gangguan sambil berkoordinasi lintas peran dengan tim dasbor web.',
     },
-    tools: ['ESP32', 'Breadboard Prototyping', 'Body Sensors', 'Hardware Troubleshooting', 'Web Dashboard'],
+    tools: ['ESP32', 'Breadboard', 'Body Sensors', 'Troubleshooting', 'Web Dashboard'],
     links: [],
     linkNote: {
       en: 'No public link available',
@@ -517,8 +544,8 @@ export const PROJECTS: ProjectItem[] = [
     },
     cover: {
       src: '/images/projects/sintara-hardware.webp',
-      width: 690,
-      height: 238,
+      width: 1342,
+      height: 464,
       caption: {
         en: 'Breadboard wiring stages, ESP32 sensor rig, enclosed chest-strap wearable prototype, and project team.',
         id: 'Tahap pengkabelan breadboard, rangkaian sensor ESP32, purwarupa chest strap tertutup di tubuh, dan tim proyek.',
@@ -531,8 +558,8 @@ export const PROJECTS: ProjectItem[] = [
     gallery: [
       {
         src: '/images/projects/sintara-hardware.webp',
-        width: 690,
-        height: 238,
+        width: 1342,
+        height: 464,
         caption: {
           en: 'Hardware build progression from breadboard wiring to mounted chest-strap enclosure and team presentation.',
           id: 'Perkembangan perakitan perangkat keras dari breadboard hingga casing chest strap terpasang dan dokumentasi tim.',
@@ -544,8 +571,8 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         src: '/images/projects/sintara-dashboard.webp',
-        width: 692,
-        height: 135,
+        width: 1350,
+        height: 260,
         caption: {
           en: 'Companion real-time monitoring web interface, status dashboard, and activity data analysis screens.',
           id: 'Antarmuka web pemantauan real-time, dasbor status kondisi, dan tampilan analisis data aktivitas.',
@@ -574,24 +601,23 @@ export const PROJECTS: ProjectItem[] = [
       en: 'Media & Design',
       id: 'Media & Desain',
     },
-    layoutVariant: 'exhibition',
     summary: {
-      en: 'Photography, videography, and graphic design support for HIMA Ilmu Komputer annual onboarding event welcoming new Computer Science students.',
-      id: 'Dukungan fotografi, videografi, dan desain grafis untuk acara tahunan HIMA Ilmu Komputer dalam menyambut mahasiswa baru Ilmu Komputer.',
+      en: 'Event photography, videography, and orientation graphic design supporting HIMA Ilmu Komputer annual welcome event for incoming Computer Science students.',
+      id: 'Fotografi, videografi, dan desain grafis orientasi untuk mendukung acara tahunan HIMA Ilmu Komputer dalam menyambut mahasiswa baru Ilmu Komputer.',
     },
     concept: {
       en: 'Participated as a PDD volunteer in Interface, an annual event organized by HIMA Ilmu Komputer to welcome new Computer Science students through photography, videography, and graphic design.',
-      id: 'Berpartisipasi sebagai relawan divisi PDD pada Interface, acara tahunan HIMA Ilmu Komputer untuk menyambut mahasiswa baru Ilmu Komputer melalui fotografi, videografi, dan desain grafis.',
+      id: 'Berpartisipasi sebagai relawan PDD pada Interface, acara tahunan HIMA Ilmu Komputer untuk menyambut mahasiswa baru Ilmu Komputer melalui fotografi, videografi, dan desain grafis.',
     },
     execution: {
-      en: 'I handled live event documentation through photography and videography, produced visual banners and educational slides, and organized media archives for publication. When cross-division miscommunication and changing field conditions arose, I clarified briefs and adjusted visual assets and coverage approaches to stay consistent with the event identity.',
-      id: 'Saya menangani dokumentasi acara melalui fotografi dan videografi, membuat banner visual serta materi edukasi, dan merapikan arsip publikasi. Saat terjadi miskomunikasi antar divisi dan perubahan kondisi lapangan, saya mengklarifikasi informasi serta menyesuaikan pendekatan dokumentasi dan aset visual agar tetap selaras dengan identitas acara.',
+      en: 'Handled event documentation through photography and videography, created banners and educational slides, and organized media archives for publication. Clarified cross-division briefs and adapted visual assets when field conditions differed from initial plans.',
+      id: 'Menangani dokumentasi acara melalui fotografi dan videografi, merancang banner serta materi slide edukasi, dan merapikan arsip publikasi. Mengklarifikasi informasi lintas divisi dan menyesuaikan aset visual saat kondisi lapangan berubah.',
     },
     takeaway: {
-      en: 'The event strengthened cross-division communication, adaptability under live event deadlines, and structured management of both documentation archives and graphic deliverables.',
-      id: 'Pengalaman ini melatih komunikasi lintas divisi, kemampuan beradaptasi di bawah tenggat acara langsung, serta pengelolaan arsip dokumentasi dan desain publikasi secara terstruktur.',
+      en: 'Strengthened cross-division communication, adaptability under live event deadlines, and structured management of documentation archives and publication design.',
+      id: 'Memperkuat komunikasi lintas divisi, fleksibilitas di bawah tenggat acara langsung, serta manajemen arsip dokumentasi dan desain publikasi secara terstruktur.',
     },
-    tools: ['Graphic Design', 'Event Photography', 'Videography', 'Publication Archives'],
+    tools: ['Graphic Design', 'Photography', 'Videography', 'Publication Archives'],
     links: [],
     linkNote: {
       en: 'No public link available',
@@ -599,8 +625,8 @@ export const PROJECTS: ProjectItem[] = [
     },
     cover: {
       src: '/images/projects/interface-graphics.webp',
-      width: 690,
-      height: 297,
+      width: 1342,
+      height: 578,
       caption: {
         en: 'Event header banners and student orientation infographic slides ("How To Message Lecturer").',
         id: 'Banner acara dan rangkaian slide infografis orientasi mahasiswa ("How To Message Lecturer").',
@@ -613,8 +639,8 @@ export const PROJECTS: ProjectItem[] = [
     gallery: [
       {
         src: '/images/projects/interface-graphics.webp',
-        width: 690,
-        height: 297,
+        width: 1342,
+        height: 578,
         caption: {
           en: 'Visual identity banners and publication carousel slides designed for new students.',
           id: 'Banner identitas visual dan slide karusel publikasi yang dirancang untuk mahasiswa baru.',
@@ -626,8 +652,8 @@ export const PROJECTS: ProjectItem[] = [
       },
       {
         src: '/images/projects/interface-docs.webp',
-        width: 685,
-        height: 133,
+        width: 1336,
+        height: 256,
         caption: {
           en: 'On-site event documentation photography capturing committee and student groups.',
           id: 'Fotografi dokumentasi lapangan yang merekam kebersamaan panitia dan mahasiswa baru.',
@@ -641,58 +667,97 @@ export const PROJECTS: ProjectItem[] = [
   },
 ];
 
-export const DISCIPLINES: DisciplineItem[] = [
+export const PHILOSOPHY_ITEMS: PhilosophyItem[] = [
   {
-    index: 'A',
-    title: {
-      en: 'Web Systems & Interactive Interfaces',
-      id: 'Sistem Web & Antarmuka Interaktif',
+    num: '01',
+    lead: {
+      en: 'Adapt to real constraints.',
+      id: 'Beradaptasi pada kondisi nyata.',
     },
-    description: {
-      en: 'Connecting customer-facing interfaces, live status updates, and operational dashboards into structured full-stack web applications.',
-      id: 'Menghubungkan antarmuka pengguna, pembaruan status langsung, dan dasbor operasional ke dalam aplikasi web full-stack yang terstruktur.',
+    body: {
+      en: 'Whether filming under limited lighting or debugging an ESP32 on a breadboard, keeping the core goal intact matters more than sticking rigidly to the first draft.',
+      id: 'Baik saat syuting dengan pencahayaan terbatas maupun melacak gangguan ESP32 di breadboard, menjaga tujuan inti lebih penting daripada bertahan kaku pada rencana awal.',
     },
-    tools: ['HTML / CSS / JS', 'TypeScript', 'Node.js', 'SQLite', 'Three.js', 'SSE'],
-    relatedProjects: ['Digital Ordering Website: Burjo Mang Kusnadi'],
   },
   {
-    index: 'B',
-    title: {
-      en: 'Computer Vision & Applied Machine Learning',
-      id: 'Computer Vision & Pembelajaran Mesin Terapan',
+    num: '02',
+    lead: {
+      en: 'Connect every layer of the workflow.',
+      id: 'Hubungkan setiap lapisan alur kerja.',
     },
-    description: {
-      en: 'Building and evaluating multi-model recognition pipelines from preprocessing and cropping to detection, OCR, and classification.',
-      id: 'Membangun dan mengevaluasi pipeline pengenalan multi-model mulai dari pra-pemrosesan dan pemotongan objek hingga deteksi, OCR, dan klasifikasi.',
+    body: {
+      en: 'From table QR menus and 3D seating maps to kitchen queues and owner reports, software works best when every user role stays synchronized.',
+      id: 'Dari menu QR meja dan peta kursi 3D hingga antrean dapur dan laporan pemilik, perangkat lunak bekerja optimal ketika setiap peran pengguna saling tersinkronisasi.',
     },
-    tools: ['YOLOv8s', 'EasyOCR', 'ResNet50', 'Python', 'Model Evaluation'],
-    relatedProjects: ['SIDIK'],
   },
   {
-    index: 'C',
-    title: {
-      en: '3D Game Environments & Visual Storytelling',
-      id: 'Lingkungan Game 3D & Penceritaan Visual',
+    num: '03',
+    lead: {
+      en: 'Evaluate before shipping.',
+      id: 'Ukur hasil sebelum dipakai.',
     },
-    description: {
-      en: 'Crafting atmospheric 3D scenes, cinematography, and graphic systems where lighting, framing, and narrative pacing work together.',
-      id: 'Merancang adegan 3D atmosferik, sinematografi, dan materi grafis di mana pencahayaan, komposisi, dan alur cerita saling mendukung.',
+    body: {
+      en: 'In computer vision and hardware alike, testing wiring configurations, confusion matrices, and mAP curves turns separate components into a reliable system.',
+      id: 'Baik pada computer vision maupun perangkat keras, pengujian rangkaian, confusion matrix, dan kurva mAP menyatukan komponen terpisah menjadi sistem yang andal.',
     },
-    tools: ['Unity 6 URP', 'Blender', 'Cinematography', 'Story Writing', 'Graphic Design'],
-    relatedProjects: ['Game Forest (Unity 6)', 'Video Competition Team', 'INTERFACE 2025'],
   },
   {
-    index: 'D',
+    num: '04',
+    lead: {
+      en: 'Visual craft supports clarity.',
+      id: 'Kualitas visual memperkuat pesan.',
+    },
+    body: {
+      en: 'Framing, lighting, layered fog, and structured graphic hierarchy guide attention so both interactive worlds and practical tools feel clear to navigate.',
+      id: 'Framing, pencahayaan, kabut berlapis, dan hierarki grafis terstruktur membantu mengarahkan perhatian agar dunia interaktif maupun aplikasi praktis mudah dipahami.',
+    },
+  },
+];
+
+export const JOURNEY_STEPS: JourneyStep[] = [
+  {
+    year: '2025',
     title: {
-      en: 'IoT Hardware Prototyping',
-      id: 'Purwarupa Perangkat Keras IoT',
+      en: 'IoT Hardware Prototyping · SINTARA',
+      id: 'Purwarupa Perangkat Keras IoT · SINTARA',
     },
-    description: {
-      en: 'Assembling breadboard circuits, integrating body sensors with ESP32 microcontrollers, and diagnosing physical hardware faults.',
-      id: 'Merakit rangkaian breadboard, mengintegrasikan sensor tubuh dengan mikrokontroler ESP32, serta melacak gangguan perangkat keras secara langsung.',
+    desc: {
+      en: 'Designed and wired the breadboard and sensor layout for an ESP32 wearable chest strap, troubleshooting hardware faults and connecting it with a real-time monitoring dashboard.',
+      id: 'Merancang dan merangkai breadboard serta sensor untuk chest strap wearable ESP32, melacak gangguan perangkat keras, dan mengintegrasikannya dengan dasbor pemantauan real-time.',
     },
-    tools: ['ESP32', 'Breadboard Wiring', 'Sensor Integration', 'Troubleshooting'],
-    relatedProjects: ['SINTARA'],
+  },
+  {
+    year: '2025',
+    title: {
+      en: 'Visual Documentation & Design · INTERFACE 2025',
+      id: 'Dokumentasi Visual & Desain · INTERFACE 2025',
+    },
+    desc: {
+      en: 'Joined the PDD volunteer team for HIMA Ilmu Komputer annual student welcome event, delivering photography, videography, orientation slide graphics, and publication archives.',
+      id: 'Bergabung dalam tim relawan PDD acara tahunan HIMA Ilmu Komputer untuk fotografi, videografi, desain grafis materi orientasi, dan pengelolaan arsip publikasi.',
+    },
+  },
+  {
+    year: '2025 - 2026',
+    title: {
+      en: 'Storytelling & Cinematography · Kelompok "JOS"',
+      id: 'Penceritaan & Sinematografi · Kelompok "JOS"',
+    },
+    desc: {
+      en: 'Served as Story Writer and Camera Operator in creative video competitions, winning 1st Place at Digital Canvas 2025 and 1st Place Short Movie at PEDITION 2026.',
+      id: 'Berperan sebagai Penulis Cerita dan Operator Kamera dalam kompetisi video kreatif, meraih Juara 1 Digital Canvas 2025 dan Juara 1 Short Movie PEDITION 2026.',
+    },
+  },
+  {
+    year: '2026',
+    title: {
+      en: 'Web Systems, Computer Vision & Unity 6 · UNNES',
+      id: 'Sistem Web, Computer Vision & Unity 6 · UNNES',
+    },
+    desc: {
+      en: 'Built the Burjo Mang Kusnadi digital ordering web app (Node.js, SQLite, Three.js, SSE), co-developed the SIDIK vehicle recognition pipeline (YOLOv8s, EasyOCR, ResNet50), and developed Game Forest in Unity 6 URP and Blender.',
+      id: 'Membangun aplikasi pemesanan digital Burjo Mang Kusnadi (Node.js, SQLite, Three.js, SSE), mengembangkan pipeline pengenalan kendaraan SIDIK (YOLOv8s, EasyOCR, ResNet50), serta membuat Game Forest dengan Unity 6 URP dan Blender.',
+    },
   },
 ];
 
@@ -700,151 +765,143 @@ export const UI_COPY = {
   en: {
     siteTitle: 'Muhammad Nabil Fikri | Portfolio',
     siteDescription:
-      'Selected projects by Muhammad Nabil Fikri, 5th semester Computer Science student at Universitas Negeri Semarang: web systems, computer vision, Unity 6 3D games, IoT hardware, and video production.',
+      'Portfolio of Muhammad Nabil Fikri, 5th semester Computer Science student at Universitas Negeri Semarang: web systems, computer vision, Unity 6 3D games, IoT hardware, and video production.',
     skipLink: 'Skip to main content',
-    navWorks: 'Selected Works',
-    navPractice: 'Practice',
+    bootSkip: 'Skip intro',
+    navAbout: 'About',
+    navWork: 'Work',
+    navPhilosophy: 'Philosophy',
+    navJourney: 'Journey',
     navContact: 'Contact',
     menuLabel: 'Menu',
-    closeMenu: 'Close menu',
     themeToDark: 'Dark',
     themeToLight: 'Light',
     themeAriaDark: 'Switch to dark theme',
     themeAriaLight: 'Switch to light theme',
     langAria: 'Switch language to Bahasa Indonesia',
-    heroRoleLine: '5th semester student at Universitas Negeri Semarang',
-    heroHeadline: 'Building web systems, computer vision pipelines, 3D worlds, and visual stories.',
-    heroLead:
-      'Six documented projects from 2025 to 2026 across software engineering, Unity 6 game development, IoT hardware prototyping, and audiovisual direction.',
-    heroPrimaryCta: 'View Selected Works',
-    heroSecondaryCta: 'Contact Directly',
-    heroMetaIndexLabel: 'Archive Scope',
-    heroMetaIndexValue: '6 Projects (2025 - 2026)',
-    heroMetaBaseLabel: 'Institution',
-    heroMetaBaseValue: 'Universitas Negeri Semarang',
-    heroMetaFocusLabel: 'Featured Plate',
-    heroSpecimenAction: 'Inspect Game Forest Case Study',
-    worksHeading: 'Selected Works',
-    worksIntro:
-      'Every entry below documents a real academic, competition, or campus project with its role, technical execution, and visual evidence.',
+    fxPause: 'Pause FX',
+    fxPlay: 'Play FX',
+    fxAriaPause: 'Pause ambient background animations',
+    fxAriaPlay: 'Resume ambient background animations',
+    heroTag: '5th Semester Student · Universitas Negeri Semarang',
+    heroLine: 'I build web systems, vision pipelines, 3D worlds, and visual stories.',
+    heroSub:
+      'Computer Science student working across full-stack JavaScript, YOLOv8 computer vision, Unity 6 environments, ESP32 hardware, and short-film cinematography.',
+    heroScroll: 'Scroll to explore',
+    aboutHead: 'About',
+    aboutLead:
+      'I enjoy building projects where engineering systems and visual storytelling meet, turning practical problems into interfaces, prototypes, and interactive worlds.',
+    aboutP1:
+      'As a 5th semester student at Universitas Negeri Semarang, my documented work spans full-stack web development (Node.js, SQLite, Three.js, Server-Sent Events), multi-model computer vision pipelines (YOLOv8s, EasyOCR, ResNet50), and atmospheric 3D game development in Unity 6 URP and Blender.',
+    aboutP2:
+      'Outside screen-based software, I also prototype IoT hardware on ESP32 breadboards (SINTARA) and work on creative visual production as a story writer, camera operator, and event PDD volunteer (Digital Canvas 2025, PEDITION 2026, INTERFACE 2025).',
+    workHead: 'Selected Work',
     filterAll: 'All',
     filterSoftwareAi: 'Software & AI',
     filterGame3d: 'Game & 3D',
     filterHardwareIot: 'Hardware & IoT',
     filterMediaDesign: 'Media & Design',
-    searchLabel: 'Filter by keyword',
-    searchPlaceholder: 'Try Unity, ESP32, YOLO, Three.js...',
+    searchLabel: 'Filter projects',
+    searchPlaceholder: 'Search Unity, ESP32, YOLO, Three.js...',
     showingPrefix: 'Showing',
     showingOf: 'of',
     showingUnit: 'projects',
     emptyTitle: 'No projects match that filter.',
-    emptyBody: 'No documented project contains your current category and keyword combination. Clear the filter to view all six projects.',
+    emptyBody: 'No documented project matches your selected category and keyword. Reset the filter to view all six projects.',
     emptyReset: 'Reset Filter',
+    readCaseStudy: 'Inspect Case Study',
     yearLabel: 'Year',
     roleLabel: 'Role',
     linkLabel: 'Publication',
-    readCaseStudy: 'Read Case Study',
-    modalClose: 'Close case study',
+    modalClose: 'Close',
     modalConcept: 'Concept',
     modalExecution: 'Role & Execution',
     modalTakeaway: 'Reflection & Technical Notes',
-    modalTools: 'Tools & Methods',
-    modalEvidence: 'Documented Outcome',
+    modalTools: 'Tools & Stack',
+    modalEvidence: 'Documented Result',
     modalPlates: 'Visual Plates',
     modalPrevPlate: 'Previous plate',
     modalNextPlate: 'Next plate',
     modalLoading: 'Loading visual plate...',
-    modalImgError: 'This visual plate could not be loaded. Refresh the page or inspect another plate below.',
-    practiceHeading: 'Practice & Disciplines',
-    practiceLead:
-      'My coursework and team projects move between engineering systems and visual craft. Working across both sides helps me connect technical constraints with how people actually see and use a product.',
-    practiceProjectsLabel: 'Documented in',
-    contactHeading: 'Get in Touch',
-    contactLead:
-      'Available for student collaborations, web development, Unity 3D coursework exchange, or creative production inquiries.',
-    contactEmailLabel: 'Email',
-    contactPhoneLabel: 'Phone',
-    contactLinkedinLabel: 'LinkedIn',
-    contactGithubLabel: 'GitHub',
+    modalImgError: 'This image failed to load. Refresh the page or choose another plate below.',
+    philosophyHead: 'Build Philosophy',
+    journeyHead: 'Journey',
+    contactHead: "Let's Build",
+    contactLead: 'Open for collaboration and projects.',
     copyEmail: 'Copy Email',
     copySuccess: 'Email address copied to clipboard.',
-    copyError: 'Clipboard access blocked. Select and copy nabilfikri2209@gmail.com manually.',
-    footerNote: 'Compiled from documented projects (2025 - 2026). Built with Astro, TypeScript, CSS, and GSAP.',
-    backToTop: 'Back to top',
+    copyError: 'Clipboard access blocked. Copy nabilfikri2209@gmail.com manually.',
+    statusbarRight: 'Astro · TypeScript · GSAP · Universitas Negeri Semarang',
   },
   id: {
     siteTitle: 'Muhammad Nabil Fikri | Portofolio',
     siteDescription:
-      'Karya pilihan Muhammad Nabil Fikri, mahasiswa semester 5 Universitas Negeri Semarang: sistem web, computer vision, game 3D Unity 6, perangkat keras IoT, dan produksi video.',
+      'Portofolio Muhammad Nabil Fikri, mahasiswa semester 5 Universitas Negeri Semarang: sistem web, computer vision, game 3D Unity 6, perangkat keras IoT, dan produksi video.',
     skipLink: 'Loncat ke konten utama',
-    navWorks: 'Karya Pilihan',
-    navPractice: 'Bidang Kerja',
+    bootSkip: 'Lewati intro',
+    navAbout: 'Tentang',
+    navWork: 'Karya',
+    navPhilosophy: 'Prinsip',
+    navJourney: 'Perjalanan',
     navContact: 'Kontak',
     menuLabel: 'Menu',
-    closeMenu: 'Tutup menu',
     themeToDark: 'Gelap',
     themeToLight: 'Terang',
     themeAriaDark: 'Ganti ke mode gelap',
     themeAriaLight: 'Ganti ke mode terang',
     langAria: 'Ganti bahasa ke Bahasa Inggris',
-    heroRoleLine: 'Mahasiswa semester 5 di Universitas Negeri Semarang',
-    heroHeadline: 'Membangun sistem web, pipeline computer vision, dunia 3D, dan cerita visual.',
-    heroLead:
-      'Enam proyek terdokumentasi dari 2025 hingga 2026 yang mencakup rekayasa perangkat lunak, pengembangan game Unity 6, purwarupa perangkat keras IoT, dan produksi audiovisual.',
-    heroPrimaryCta: 'Lihat Karya Pilihan',
-    heroSecondaryCta: 'Hubungi Langsung',
-    heroMetaIndexLabel: 'Cakupan Arsip',
-    heroMetaIndexValue: '6 Proyek (2025 - 2026)',
-    heroMetaBaseLabel: 'Institusi',
-    heroMetaBaseValue: 'Universitas Negeri Semarang',
-    heroMetaFocusLabel: 'Visual Sorotan',
-    heroSpecimenAction: 'Buka Studi Kasus Game Forest',
-    worksHeading: 'Karya Pilihan',
-    worksIntro:
-      'Setiap entri di bawah ini mendokumentasikan proyek kuliah, kompetisi, atau kegiatan kampus yang nyata beserta peran, eksekusi teknis, dan bukti visualnya.',
+    fxPause: 'Jeda FX',
+    fxPlay: 'Putar FX',
+    fxAriaPause: 'Jeda animasi latar ambien',
+    fxAriaPlay: 'Lanjutkan animasi latar ambien',
+    heroTag: 'Mahasiswa Semester 5 · Universitas Negeri Semarang',
+    heroLine: 'Membangun sistem web, pipeline computer vision, dunia 3D, dan cerita visual.',
+    heroSub:
+      'Mahasiswa Ilmu Komputer yang mengerjakan web full-stack, computer vision YOLOv8, lingkungan 3D Unity 6, perangkat keras ESP32, dan sinematografi film pendek.',
+    heroScroll: 'Gulir untuk menjelajah',
+    aboutHead: 'Tentang',
+    aboutLead:
+      'Saya senang mengerjakan proyek di titik temu rekayasa sistem dan penceritaan visual, mengubah masalah nyata menjadi antarmuka, purwarupa, dan dunia interaktif.',
+    aboutP1:
+      'Sebagai mahasiswa semester 5 di Universitas Negeri Semarang, proyek terdokumentasi saya mencakup pengembangan web full-stack (Node.js, SQLite, Three.js, Server-Sent Events), pipeline computer vision multi-model (YOLOv8s, EasyOCR, ResNet50), dan pengembangan game 3D atmosferik di Unity 6 URP serta Blender.',
+    aboutP2:
+      'Di luar perangkat lunak, saya juga merakit purwarupa perangkat keras IoT berbasis ESP32 di breadboard (SINTARA) serta terlibat dalam produksi kreatif sebagai penulis cerita, operator kamera, dan relawan PDD acara kampus (Digital Canvas 2025, PEDITION 2026, INTERFACE 2025).',
+    workHead: 'Karya Pilihan',
     filterAll: 'Semua',
     filterSoftwareAi: 'Perangkat Lunak & AI',
     filterGame3d: 'Game & 3D',
     filterHardwareIot: 'Perangkat Keras & IoT',
     filterMediaDesign: 'Media & Desain',
-    searchLabel: 'Cari kata kunci',
-    searchPlaceholder: 'Coba Unity, ESP32, YOLO, Three.js...',
+    searchLabel: 'Filter proyek',
+    searchPlaceholder: 'Cari Unity, ESP32, YOLO, Three.js...',
     showingPrefix: 'Menampilkan',
     showingOf: 'dari',
     showingUnit: 'proyek',
     emptyTitle: 'Tidak ada proyek yang cocok dengan filter ini.',
-    emptyBody: 'Belum ada proyek terdokumentasi yang sesuai dengan kombinasi kategori dan kata kunci tersebut. Atur ulang filter untuk melihat keenam proyek.',
+    emptyBody: 'Belum ada proyek terdokumentasi yang sesuai dengan kategori dan kata kunci tersebut. Atur ulang filter untuk melihat keenam proyek.',
     emptyReset: 'Atur Ulang Filter',
+    readCaseStudy: 'Buka Studi Kasus',
     yearLabel: 'Tahun',
     roleLabel: 'Peran',
     linkLabel: 'Publikasi',
-    readCaseStudy: 'Baca Studi Kasus',
-    modalClose: 'Tutup studi kasus',
+    modalClose: 'Tutup',
     modalConcept: 'Konsep',
     modalExecution: 'Peran & Eksekusi',
     modalTakeaway: 'Pembelajaran & Catatan Teknis',
-    modalTools: 'Alat & Metode',
+    modalTools: 'Alat & Stack',
     modalEvidence: 'Hasil Terdokumentasi',
     modalPlates: 'Galeri Visual',
     modalPrevPlate: 'Gambar sebelumnya',
     modalNextPlate: 'Gambar berikutnya',
     modalLoading: 'Memuat gambar visual...',
-    modalImgError: 'Gambar visual gagal dimuat. Muat ulang halaman atau pilih gambar lain di bawah.',
-    practiceHeading: 'Bidang Kerja & Disiplin',
-    practiceLead:
-      'Proyek perkuliahan dan tim yang saya kerjakan bergerak di antara rekayasa sistem dan pengolahan visual. Mengerjakan kedua sisi membantu saya menyatukan batasan teknis dengan cara pengguna melihat serta memakai produk.',
-    practiceProjectsLabel: 'Terdokumentasi pada',
-    contactHeading: 'Hubungi Saya',
-    contactLead:
-      'Terbuka untuk kolaborasi mahasiswa, pengembangan web, pertukaran proyek Unity 3D, maupun produksi kreatif.',
-    contactEmailLabel: 'Email',
-    contactPhoneLabel: 'Telepon',
-    contactLinkedinLabel: 'LinkedIn',
-    contactGithubLabel: 'GitHub',
+    modalImgError: 'Gambar gagal dimuat. Muat ulang halaman atau pilih gambar lain di bawah.',
+    philosophyHead: 'Prinsip Kerja',
+    journeyHead: 'Perjalanan',
+    contactHead: 'Mari Berkarya',
+    contactLead: 'Terbuka untuk kolaborasi dan proyek baru.',
     copyEmail: 'Salin Email',
     copySuccess: 'Alamat email berhasil disalin.',
     copyError: 'Akses papan klip diblokir. Salin nabilfikri2209@gmail.com secara manual.',
-    footerNote: 'Disusun dari proyek terdokumentasi (2025 - 2026). Dibangun dengan Astro, TypeScript, CSS, dan GSAP.',
-    backToTop: 'Kembali ke atas',
+    statusbarRight: 'Astro · TypeScript · GSAP · Universitas Negeri Semarang',
   },
 } as const;

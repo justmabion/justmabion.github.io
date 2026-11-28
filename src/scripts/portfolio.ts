@@ -11,11 +11,12 @@ import {
 
 gsap.registerPlugin(ScrollTrigger);
 
-type Theme = 'light' | 'dark';
+type Theme = 'dark' | 'light';
 
 const state: {
   lang: Lang;
   theme: Theme;
+  fxPaused: boolean;
   category: 'all' | ProjectCategory;
   query: string;
   activeProject: ProjectItem | null;
@@ -23,7 +24,8 @@ const state: {
   lastDialogTrigger: HTMLElement | null;
 } = {
   lang: document.documentElement.getAttribute('data-lang') === 'id' ? 'id' : 'en',
-  theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light',
+  theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark',
+  fxPaused: document.documentElement.getAttribute('data-motion-paused') === 'true',
   category: 'all',
   query: '',
   activeProject: null,
@@ -46,6 +48,98 @@ function prefersReducedMotion(): boolean {
 }
 
 /* -------------------------------------------------------------------------- */
+/* Terminal Boot Sequence (pravinmane.com v2/v3, skippable & reduced-safe)    */
+/* -------------------------------------------------------------------------- */
+function initBootSequence(onComplete: () => void): void {
+  const overlay = document.getElementById('boot-overlay');
+  const skipBtn = document.getElementById('boot-skip-btn');
+  if (!overlay) {
+    onComplete();
+    return;
+  }
+
+  let alreadyBooted = false;
+  try {
+    alreadyBooted = sessionStorage.getItem('mnf-booted') === '1';
+  } catch {
+    alreadyBooted = false;
+  }
+
+  if (alreadyBooted || prefersReducedMotion()) {
+    overlay.hidden = true;
+    onComplete();
+    return;
+  }
+
+  const lines = Array.from(overlay.querySelectorAll<HTMLElement>('[data-boot-step]'));
+  const timers: number[] = [];
+  let finished = false;
+
+  const finishBoot = () => {
+    if (finished) return;
+    finished = true;
+    timers.forEach((id) => window.clearTimeout(id));
+    try {
+      sessionStorage.setItem('mnf-booted', '1');
+    } catch {
+      // Ignore storage error
+    }
+    overlay.classList.add('is-leaving');
+    window.setTimeout(() => {
+      overlay.hidden = true;
+      onComplete();
+    }, 300);
+  };
+
+  skipBtn?.addEventListener('click', finishBoot, { once: true });
+
+  const delays = [140, 440, 760, 1020];
+  lines.forEach((line, idx) => {
+    const id = window.setTimeout(() => {
+      line.classList.add('visible');
+    }, delays[idx] ?? 1000);
+    timers.push(id);
+  });
+
+  timers.push(window.setTimeout(finishBoot, 1550));
+}
+
+/* -------------------------------------------------------------------------- */
+/* Ambient FX Pause Toggle (R-39: pause control for motion > 5 seconds)       */
+/* -------------------------------------------------------------------------- */
+function applyFxPaused(paused: boolean, shouldAnnounce = false): void {
+  state.fxPaused = paused;
+  document.documentElement.setAttribute('data-motion-paused', String(paused));
+  try {
+    localStorage.setItem('mnf-fx-paused', String(paused));
+  } catch {
+    // Ignore storage error
+  }
+
+  const copy = UI_COPY[state.lang];
+  document.querySelectorAll<HTMLButtonElement>('[data-fx-toggle]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(paused));
+    btn.setAttribute('aria-label', paused ? copy.fxAriaPlay : copy.fxAriaPause);
+    const label = btn.querySelector<HTMLElement>('[data-fx-label]');
+    if (label) {
+      label.textContent = paused ? copy.fxPlay : copy.fxPause;
+    }
+  });
+
+  if (shouldAnnounce) {
+    announce(
+      state.lang === 'id'
+        ? paused
+          ? 'Animasi latar dijeda.'
+          : 'Animasi latar dilanjutkan.'
+        : paused
+          ? 'Ambient animations paused.'
+          : 'Ambient animations resumed.'
+    );
+  }
+}
+
+/* -------------------------------------------------------------------------- */
 /* Theme Management (R-21, R-34)                                              */
 /* -------------------------------------------------------------------------- */
 function applyTheme(theme: Theme, shouldAnnounce = false): void {
@@ -54,7 +148,12 @@ function applyTheme(theme: Theme, shouldAnnounce = false): void {
   try {
     localStorage.setItem('mnf-theme', theme);
   } catch {
-    // Ignore storage restriction
+    // Ignore storage error
+  }
+
+  const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  if (themeMeta) {
+    themeMeta.setAttribute('content', theme === 'dark' ? '#1A1B26' : '#FAFAFA');
   }
 
   const copy = UI_COPY[state.lang];
@@ -92,7 +191,7 @@ function applyLanguage(lang: Lang, shouldAnnounce = false): void {
   try {
     localStorage.setItem('mnf-lang', lang);
   } catch {
-    // Ignore storage restriction
+    // Ignore storage error
   }
 
   const copy = UI_COPY[lang];
@@ -147,13 +246,10 @@ function applyLanguage(lang: Lang, shouldAnnounce = false): void {
     }
   });
 
-  // Sync theme button labels in the new language
   applyTheme(state.theme, false);
-
-  // Sync visible project count text
+  applyFxPaused(state.fxPaused, false);
   updateWorksFilter(false);
 
-  // Sync open modal if active
   if (state.activeProject) {
     renderModalContent(state.activeProject, state.activePlateIndex);
   }
@@ -194,7 +290,7 @@ window.addEventListener('keydown', (event) => {
 });
 
 window.addEventListener('resize', () => {
-  if (window.innerWidth > 820 && mobileDrawer && !mobileDrawer.hidden) {
+  if (window.innerWidth > 900 && mobileDrawer && !mobileDrawer.hidden) {
     setMobileDrawer(false);
   }
 });
@@ -207,8 +303,6 @@ const filterButtons = Array.from(
 );
 const searchInput = document.getElementById('project-search') as HTMLInputElement | null;
 const projectCards = Array.from(document.querySelectorAll<HTMLElement>('[data-project-card]'));
-const flagshipList = document.getElementById('flagship-list');
-const exhibitionGrid = document.getElementById('exhibition-grid');
 const worksEmpty = document.getElementById('works-empty');
 const worksCountLabel = document.getElementById('works-count-label');
 const resetFiltersBtn = document.getElementById('reset-filters-btn');
@@ -229,16 +323,6 @@ function updateWorksFilter(animateCards = true): void {
     }
   });
 
-  if (flagshipList) {
-    const flagshipVisible = flagshipList.querySelectorAll('[data-project-card]:not([hidden])').length;
-    flagshipList.hidden = flagshipVisible === 0;
-  }
-
-  if (exhibitionGrid) {
-    const exhibitionVisible = exhibitionGrid.querySelectorAll('[data-project-card]:not([hidden])').length;
-    exhibitionGrid.hidden = exhibitionVisible === 0;
-  }
-
   if (worksEmpty) {
     worksEmpty.hidden = visibleCards.length > 0;
   }
@@ -252,12 +336,12 @@ function updateWorksFilter(animateCards = true): void {
   if (animateCards && visibleCards.length > 0 && !prefersReducedMotion()) {
     gsap.fromTo(
       visibleCards,
-      { opacity: 0, y: 14 },
+      { opacity: 0, y: 12 },
       {
         opacity: 1,
         y: 0,
-        duration: 0.36,
-        stagger: 0.05,
+        duration: 0.32,
+        stagger: 0.04,
         ease: 'power2.out',
         clearProps: 'transform,opacity',
       }
@@ -344,7 +428,7 @@ function renderModalPlate(project: ProjectItem, index: number, animate = false):
         gsap.fromTo(
           dialogImage,
           { opacity: 0, y: 8 },
-          { opacity: 1, y: 0, duration: 0.25, ease: 'power2.out', clearProps: 'transform,opacity' }
+          { opacity: 1, y: 0, duration: 0.24, ease: 'power2.out', clearProps: 'transform,opacity' }
         );
       }
     };
@@ -406,7 +490,6 @@ function renderModalContent(project: ProjectItem, plateIndex = 0): void {
     dialogTools.innerHTML = '';
     project.tools.forEach((tool) => {
       const li = document.createElement('li');
-      li.className = 'tool-item';
       li.textContent = tool;
       dialogTools.appendChild(li);
     });
@@ -420,13 +503,13 @@ function renderModalContent(project: ProjectItem, plateIndex = 0): void {
         a.href = link.url;
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
-        a.className = 'btn-secondary';
+        a.className = 'btn-outline';
         a.textContent = link.label[lang];
         dialogLinks.appendChild(a);
       });
     } else if (project.linkNote) {
       const p = document.createElement('p');
-      p.className = 'mono-meta';
+      p.className = 'mono-text';
       p.textContent = project.linkNote[lang];
       dialogLinks.appendChild(p);
     }
@@ -491,8 +574,8 @@ function openProjectModal(projectId: string, trigger: HTMLElement | null): void 
   if (!prefersReducedMotion()) {
     gsap.fromTo(
       dialog,
-      { opacity: 0, y: 16 },
-      { opacity: 1, y: 0, duration: 0.28, ease: 'power2.out', clearProps: 'transform,opacity' }
+      { opacity: 0, y: 14 },
+      { opacity: 1, y: 0, duration: 0.25, ease: 'power2.out', clearProps: 'transform,opacity' }
     );
   }
 
@@ -587,14 +670,48 @@ document.querySelectorAll<HTMLButtonElement>('[data-lang-toggle]').forEach((btn)
   });
 });
 
+document.querySelectorAll<HTMLButtonElement>('[data-fx-toggle]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    applyFxPaused(!state.fxPaused, true);
+  });
+});
+
 /* -------------------------------------------------------------------------- */
-/* Purposeful GSAP Motion Choreography (MOTION 2, R-19, R-39)                 */
+/* GSAP Choreography + Scroll-Tracked Journey Progress Line                   */
 /* -------------------------------------------------------------------------- */
 function initMotion(): void {
+  const journeyTrack = document.getElementById('journey-track');
+  const journeyProgress = document.getElementById('journey-progress');
+  const journeyNodes = Array.from(document.querySelectorAll<HTMLElement>('[data-journey-node]'));
+
+  const updateJourneyState = (progress: number) => {
+    const clamped = Math.max(0, Math.min(1, progress));
+    if (journeyProgress) {
+      journeyProgress.style.height = `${Math.round(clamped * 100)}%`;
+    }
+    const activeIdx = Math.min(
+      journeyNodes.length - 1,
+      Math.max(0, Math.floor(clamped * journeyNodes.length))
+    );
+    journeyNodes.forEach((node, idx) => {
+      node.classList.toggle('active', idx === activeIdx);
+      node.classList.toggle('past', idx < activeIdx);
+    });
+  };
+
+  if (journeyTrack && journeyNodes.length > 0) {
+    ScrollTrigger.create({
+      trigger: journeyTrack,
+      start: 'top 65%',
+      end: 'bottom 55%',
+      scrub: true,
+      onUpdate: (self) => updateJourneyState(self.progress),
+    });
+  }
+
   const mm = gsap.matchMedia();
 
   mm.add('(prefers-reduced-motion: no-preference)', () => {
-    // 1. Calm hero typography and specimen entrance on initial load
     gsap.from('[data-reveal="hero"]', {
       y: 20,
       opacity: 0,
@@ -604,46 +721,16 @@ function initMotion(): void {
       clearProps: 'transform,opacity',
     });
 
-    gsap.from('[data-reveal="hero-media"]', {
-      y: 24,
-      opacity: 0,
-      duration: 0.75,
-      delay: 0.12,
-      ease: 'power2.out',
-      clearProps: 'transform,opacity',
-    });
-
-    // 2. Subtle vertical parallax on the featured specimen plate only
-    const heroParallax = document.querySelector<HTMLElement>('[data-hero-parallax]');
-    if (heroParallax) {
-      gsap.fromTo(
-        heroParallax,
-        { yPercent: -4, scale: 1.05 },
-        {
-          yPercent: 4,
-          scale: 1.05,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.hero-section',
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true,
-          },
-        }
-      );
-    }
-
-    // 3. Scroll-triggered section headers and project plates (plays once, never loops)
     gsap.utils.toArray<HTMLElement>('[data-reveal="section"]').forEach((el) => {
       gsap.from(el, {
         y: 22,
         opacity: 0,
-        duration: 0.6,
+        duration: 0.58,
         ease: 'power2.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: el,
-          start: 'top 95%',
+          start: 'top 92%',
           once: true,
         },
       });
@@ -651,35 +738,39 @@ function initMotion(): void {
 
     gsap.utils.toArray<HTMLElement>('[data-reveal="card"]').forEach((el) => {
       gsap.from(el, {
-        y: 26,
+        y: 22,
         opacity: 0,
-        duration: 0.65,
+        duration: 0.55,
         ease: 'power2.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: el,
-          start: 'top 94%',
+          start: 'top 93%',
           once: true,
         },
       });
     });
 
-    gsap.utils.toArray<HTMLElement>('[data-reveal="ledger"]').forEach((el, idx) => {
+    gsap.utils.toArray<HTMLElement>('[data-reveal="phil"]').forEach((el, idx) => {
       gsap.from(el, {
         y: 18,
         opacity: 0,
         duration: 0.5,
-        delay: idx * 0.04,
+        delay: (idx % 2) * 0.07,
         ease: 'power2.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: el,
-          start: 'top 95%',
+          start: 'top 92%',
           once: true,
         },
       });
     });
   });
+
+  if (prefersReducedMotion()) {
+    updateJourneyState(1);
+  }
 }
 
 /* -------------------------------------------------------------------------- */
@@ -687,4 +778,7 @@ function initMotion(): void {
 /* -------------------------------------------------------------------------- */
 applyLanguage(state.lang, false);
 applyTheme(state.theme, false);
-initMotion();
+applyFxPaused(state.fxPaused, false);
+initBootSequence(() => {
+  initMotion();
+});
