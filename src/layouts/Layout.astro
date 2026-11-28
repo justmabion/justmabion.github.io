@@ -1,0 +1,61 @@
+---
+import { UI_COPY } from '../data/portfolio';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = UI_COPY.en.siteTitle,
+  description = UI_COPY.en.siteDescription,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-theme="light" data-lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://justmabion.github.io" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem('mnf-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : (prefersDark ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+
+          var savedLang = localStorage.getItem('mnf-lang');
+          if (savedLang === 'id' || savedLang === 'en') {
+            document.documentElement.setAttribute('data-lang', savedLang);
+            document.documentElement.setAttribute('lang', savedLang);
+          }
+        } catch (e) {
+          // Storage unavailable: keep default light / en
+        }
+      })();
+    </script>
+  </head>
+  <body id="top">
+    <a href="#main-content" class="skip-link" data-i18n="skipLink">{UI_COPY.en.skipLink}</a>
+    <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    <slot />
+    <script>
+      import '../scripts/portfolio';
+    </script>
+  </body>
+</html>

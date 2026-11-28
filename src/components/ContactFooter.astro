@@ -1,0 +1,103 @@
+---
+import { PROFILE, UI_COPY } from '../data/portfolio';
+---
+
+<section id="contact" class="contact-section" aria-labelledby="contact-heading">
+  <div class="container contact-grid">
+    <div class="contact-left" data-reveal="section">
+      <h2 id="contact-heading" class="section-title" data-i18n="contactHeading">
+        {UI_COPY.en.contactHeading}
+      </h2>
+      <p class="section-intro" data-i18n="contactLead">
+        {UI_COPY.en.contactLead}
+      </p>
+
+      <a href={PROFILE.emailHref} class="contact-email-big">
+        {PROFILE.email}
+      </a>
+
+      <div class="contact-actions">
+        <button type="button" class="btn-primary" id="copy-email-btn" data-i18n="copyEmail">
+          {UI_COPY.en.copyEmail}
+        </button>
+        <a
+          href={PROFILE.linkedinUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-secondary"
+        >
+          LinkedIn
+        </a>
+        <a
+          href={PROFILE.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-secondary"
+        >
+          GitHub
+        </a>
+      </div>
+
+      <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="contact-channels" data-reveal="section">
+      <a href={PROFILE.emailHref} class="channel-card">
+        <span class="channel-label" data-i18n="contactEmailLabel">
+          {UI_COPY.en.contactEmailLabel}
+        </span>
+        <span class="channel-value">{PROFILE.email}</span>
+      </a>
+
+      <a href={PROFILE.phoneHref} class="channel-card">
+        <span class="channel-label" data-i18n="contactPhoneLabel">
+          {UI_COPY.en.contactPhoneLabel}
+        </span>
+        <span class="channel-value">{PROFILE.phoneDisplay}</span>
+      </a>
+
+      <a
+        href={PROFILE.linkedinUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="channel-card"
+      >
+        <span class="channel-label" data-i18n="contactLinkedinLabel">
+          {UI_COPY.en.contactLinkedinLabel}
+        </span>
+        <span class="channel-value">{PROFILE.linkedinDisplay}</span>
+      </a>
+
+      <a
+        href={PROFILE.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="channel-card"
+      >
+        <span class="channel-label" data-i18n="contactGithubLabel">
+          {UI_COPY.en.contactGithubLabel}
+        </span>
+        <span class="channel-value">{PROFILE.githubDisplay}</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="footer-copy">
+        <strong>{PROFILE.name}</strong>
+        {' · '}
+        <span data-en={PROFILE.university.en} data-id={PROFILE.university.id}>
+          {PROFILE.university.en}
+        </span>
+      </p>
+      <p class="footer-copy" data-i18n="footerNote">{UI_COPY.en.footerNote}</p>
+    </div>
+
+    <a href="#top" class="footer-top-link" data-i18n="backToTop">
+      {UI_COPY.en.backToTop}
+    </a>
+  </div>
+</footer>

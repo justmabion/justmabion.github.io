@@ -1,0 +1,120 @@
+---
+import { UI_COPY } from '../data/portfolio';
+---
+
+<dialog id="project-dialog" class="case-dialog" aria-labelledby="dialog-title">
+  <div class="dialog-shell">
+    <div class="dialog-topbar">
+      <div class="dialog-meta-line">
+        <span class="project-index" id="dialog-index">01 / 06</span>
+        <span class="mono-meta" id="dialog-year">2026</span>
+        <span class="project-category-tag" id="dialog-category">Software & Web</span>
+      </div>
+
+      <button
+        type="button"
+        class="control-btn"
+        id="dialog-close-btn"
+        aria-label={UI_COPY.en.modalClose}
+      >
+        <span data-i18n="modalClose">{UI_COPY.en.modalClose}</span>
+      </button>
+    </div>
+
+    <div class="dialog-scroll" id="dialog-scroll">
+      <h2 id="dialog-title" class="dialog-title">Project Title</h2>
+
+      <div class="dialog-gallery">
+        <div class="dialog-stage">
+          <p id="dialog-img-loading" class="dialog-img-state" hidden data-i18n="modalLoading">
+            {UI_COPY.en.modalLoading}
+          </p>
+          <p
+            id="dialog-img-error"
+            class="dialog-img-state"
+            role="alert"
+            hidden
+            data-i18n="modalImgError"
+          >
+            {UI_COPY.en.modalImgError}
+          </p>
+          <img
+            id="dialog-image"
+            src="/images/projects/burjo-overview.webp"
+            width="685"
+            height="438"
+            alt=""
+            decoding="async"
+          />
+        </div>
+
+        <div class="dialog-gallery-bar">
+          <p id="dialog-caption" class="dialog-plate-caption"></p>
+
+          <div class="dialog-plate-controls" id="dialog-plate-controls">
+            <button
+              type="button"
+              class="control-btn"
+              id="dialog-prev-plate"
+              aria-label={UI_COPY.en.modalPrevPlate}
+            >
+              Prev
+            </button>
+            <button
+              type="button"
+              class="control-btn"
+              id="dialog-next-plate"
+              aria-label={UI_COPY.en.modalNextPlate}
+            >
+              Next
+            </button>
+          </div>
+        </div>
+
+        <div class="dialog-thumbs" id="dialog-thumbs" role="group" aria-label={UI_COPY.en.modalPlates}>
+        </div>
+      </div>
+
+      <div class="dialog-body-grid">
+        <div class="dialog-narrative">
+          <div class="dialog-block">
+            <h3 data-i18n="modalConcept">{UI_COPY.en.modalConcept}</h3>
+            <p id="dialog-concept"></p>
+          </div>
+
+          <div class="dialog-block">
+            <h3 data-i18n="modalExecution">{UI_COPY.en.modalExecution}</h3>
+            <p id="dialog-execution"></p>
+          </div>
+
+          <div class="dialog-block">
+            <h3 data-i18n="modalTakeaway">{UI_COPY.en.modalTakeaway}</h3>
+            <p id="dialog-takeaway"></p>
+          </div>
+        </div>
+
+        <aside class="dialog-sidebar">
+          <div class="dialog-block">
+            <h3 data-i18n="roleLabel">{UI_COPY.en.roleLabel}</h3>
+            <p id="dialog-role"></p>
+          </div>
+
+          <div class="dialog-block" id="dialog-evidence-block" hidden>
+            <h3 data-i18n="modalEvidence">{UI_COPY.en.modalEvidence}</h3>
+            <p id="dialog-evidence" class="mono-meta"></p>
+          </div>
+
+          <div class="dialog-block">
+            <h3 data-i18n="modalTools">{UI_COPY.en.modalTools}</h3>
+            <ul id="dialog-tools" class="tool-list"></ul>
+          </div>
+
+          <div class="dialog-block">
+            <h3 data-i18n="linkLabel">{UI_COPY.en.linkLabel}</h3>
+            <div id="dialog-links" class="dialog-links"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</dialog>
