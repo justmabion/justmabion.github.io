@@ -86,15 +86,8 @@ export const ABOUT_STATS: StatItem[] = [
   {
     num: '2',
     label: {
-      en: '1st Place Video Awards',
-      id: 'Juara 1 Lomba Video',
-    },
-  },
-  {
-    num: '96.62%',
-    label: {
-      en: 'YOLOv8s Plate mAP@50',
-      id: 'mAP@50 Deteksi Pelat YOLOv8s',
+      en: 'Awards',
+      id: 'Penghargaan',
     },
   },
 ];
@@ -831,7 +824,6 @@ export const UI_COPY = {
     copyEmail: 'Copy Email',
     copySuccess: 'Email address copied to clipboard.',
     copyError: 'Clipboard access blocked. Copy nabilfikri2209@gmail.com manually.',
-    statusbarRight: 'Astro · TypeScript · GSAP · Universitas Negeri Semarang',
   },
   id: {
     siteTitle: 'Muhammad Nabil Fikri | Portofolio',
@@ -902,6 +894,5 @@ export const UI_COPY = {
     copyEmail: 'Salin Email',
     copySuccess: 'Email berhasil disalin.',
     copyError: 'Gagal menyalin otomatis. Silakan salin nabilfikri2209@gmail.com secara manual.',
-    statusbarRight: 'Astro · TypeScript · GSAP · Universitas Negeri Semarang',
   },
 } as const;

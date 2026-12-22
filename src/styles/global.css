@@ -65,7 +65,6 @@
   --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
 
   --topbar-h: 56px;
-  --statusbar-h: 28px;
 }
 
 *,
@@ -96,7 +95,6 @@ body {
   font-family: var(--ff-body);
   font-size: var(--fs-base);
   letter-spacing: -0.01em;
-  padding-bottom: calc(var(--statusbar-h) + env(safe-area-inset-bottom, 0px));
   transition: background-color 350ms var(--ease-out-expo), color 300ms var(--ease-out-expo);
   overflow-x: clip;
 }
@@ -900,9 +898,9 @@ input {
 }
 
 .about-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 3.5rem;
   margin-top: 2.25rem;
   padding-top: 1.75rem;
   border-top: 1px solid var(--clr-border);
@@ -929,8 +927,7 @@ input {
 
 @media (max-width: 600px) {
   .about-stats {
-    grid-template-columns: 1fr;
-    gap: 1.15rem;
+    gap: 1.25rem 2.25rem;
   }
 }
 
@@ -1417,37 +1414,10 @@ input {
   position: relative;
   z-index: 2;
   text-align: center;
-  padding: 1.65rem 1rem 2rem;
+  padding: 1.65rem 1rem 2.25rem;
   border-top: 1px solid var(--clr-border);
   font-size: var(--fs-xs);
   color: var(--clr-text-tertiary);
-}
-
-/* Signature IDE Statusbar */
-.statusbar {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 70;
-  min-height: var(--statusbar-h);
-  padding: 0.25rem 1rem;
-  padding-bottom: max(0.25rem, env(safe-area-inset-bottom, 0px));
-  background-color: var(--clr-accent);
-  color: var(--clr-accent-ink);
-  font-family: var(--ff-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-@media (max-width: 680px) {
-  .statusbar-right {
-    display: none;
-  }
 }
 
 /* -------------------------------------------------------------------------- */
